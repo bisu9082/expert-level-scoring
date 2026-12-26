@@ -48,11 +48,11 @@ def fig2():
     A,OFF,N=g['A'],g['OFF'],g['N']; rds=list(N); f,(a,b)=plt.subplots(1,2,figsize=(7.2,3.5),width_ratios=[1.25,1],constrained_layout=True)
     val=collections.defaultdict(list); cnt=collections.Counter()
     for r,s,d in A: i=cnt[r,s]; cnt[r,s]+=1; n,x=OFF[r,s][i]; val[r].append((100*(N[r]-n-x)/N[r],d))
-    lab={'Methylenedioxypyrovalerone':'MDPV','Ethylnorpentylone':'Ethylnor-\npentylone'}
+    lab={'Amfetamine':'Amphetamine','Methylenedioxypyrovalerone':'MDPV','Ethylnorpentylone':'Ethylnor-\npentylone'}
     for k,r in enumerate(rds):
         v=sorted(val[r]); 
         for m,(p,d) in enumerate(v): a.plot(k+(0 if m==0 else (-.17,.17,0)[m%3]),p,'o',ms=5,color=O if d=='3-MMC' else B,mec='white',mew=.6,zorder=3)
-        p,d=v[0]; a.annotate(lab.get(d,d),(k,p),xytext=(0,-10 if k!=2 else -17),textcoords='offset points',ha='center',fontsize=6.3,color=K)
+        p,d=v[0]; a.annotate(lab.get(d,d),(k,p),xytext=(0,{2:-17,3:-20}.get(k,-10)),textcoords='offset points',ha='center',fontsize=6.3,color=K,bbox=dict(fc='white',ec='none',pad=.5),zorder=2)
     a.set_xticks(range(7),[r.replace('-','/')+f'\n({N[r]})' for r in rds]); a.set_ylim(76,101); a.set_xlim(-.6,6.6); a.set_ylabel('Laboratories reporting the substance (%)'); a.set_xlabel('Round (number of laboratories)'); a.grid(axis='x',visible=False); tag(a,'a','Accuracy by substance; lowest one named')
     E=collections.defaultdict(dict)
     for r in D('ice_rounds_estimands.csv'): E[r['round']][r['definition']]=float(r['pct'])
@@ -125,7 +125,7 @@ def flow():
     import json; c=json.load(open('search/flow_counts.json')); f,a=plt.subplots(figsize=(7.2,4.4),constrained_layout=True); a.set_xlim(0,100); a.set_ylim(0,100); a.axis('off')
     def box(x,y,w,h,t,fc='#EEF2FF',ec=B): a.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.3,rounding_size=1.2',fc=fc,ec=ec,lw=.9)); a.text(x+w/2,y+h/2,t,ha='center',va='center',linespacing=1.4,fontsize=7.6)
     def arr(p,q): a.annotate('',q,p,arrowprops=dict(arrowstyle='-|>',lw=1,color=K,shrinkA=0,shrinkB=0))
-    box(2,82,44,14,f"Database search without human terms\n{c['records']:,} records"); box(54,82,44,14,f"Citations and full-text index search\n{c['extra_from_citations_and_fulltext_search']} further records")
+    box(2,82,44,14,f"Two database searches\n{c['records']:,} records"); box(54,82,44,14,f"Citations and full-text index search\n{c['extra_from_citations_and_fulltext_search']} further records")
     box(14,56,72,15,f"Search for wording that compares a model with people\n{c['epmc_fulltext_searchable_unique']} full texts in Europe PMC, {c['of_which_arxiv']} in arXiv (some overlap); abstracts for the rest")
     arr((24,81),(34,72.5)); arr((76,81),(66,72.5)); arr((50,55),(50,45.5)); box(24,31,52,13.5,'Papers that score people or claim human level\nin identifying chemical substances: 12'); arr((38,30),(27,20.5)); arr((62,30),(73,20.5))
     box(4,4,42,15.5,'Human scores reported: 8\n(seven separate sets of people)'); box(54,4,42,15.5,'Claim without a human score: 4',fc='#FFF1E8',ec=O); save(f,'figS1')
