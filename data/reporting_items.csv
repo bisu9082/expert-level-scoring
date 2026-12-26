@@ -1,0 +1,97 @@
+paper,source_read,item,code,content,location
+SECS,full text PMC13241512; repository lamalab-org/secs,Number of people,stated,6,Fig. 6
+SECS,full text PMC13241512; repository lamalab-org/secs,Qualification,partly stated,"""experienced chemists""; the best scorer is described as an NMR specialist for over two decades. Repository: 2 postdocs, 3 PhD students, 1 blank; experience over 5 years for 3, 1 to 5 years for 1, under 1 year for 1, 1 blank",Section on comparison with human performance; notebooks/challenge_plots
+SECS,full text PMC13241512; repository lamalab-org/secs,Number of tasks,stated,20,same section
+SECS,full text PMC13241512; repository lamalab-org/secs,Same tasks for both,stated,yes,same section
+SECS,full text PMC13241512; repository lamalab-org/secs,Same input for both,partly stated,people received molecular formula and double-bond equivalents; model input not confirmed as identical,same section
+SECS,full text PMC13241512; repository lamalab-org/secs,Scoring rule,stated,"number of correct structures, after a check of the formula",same section
+SECS,full text PMC13241512; repository lamalab-org/secs,Isomer handling,partly stated,model does not fully handle stereochemistry; rule for people not found,Discussion
+SECS,full text PMC13241512; repository lamalab-org/secs,Time allowed,partly stated,no limit found; mean 13.2 h for all tasks,same section
+SECS,full text PMC13241512; repository lamalab-org/secs,Tools allowed,stated,"any resources, including databases",same section
+SECS,full text PMC13241512; repository lamalab-org/secs,Unanswered tasks,not found,not found,
+SECS,full text PMC13241512; repository lamalab-org/secs,Uncertainty or test,stated,equivalence test (TOST) with a 20% margin,legend of Fig. 6
+SECS,full text PMC13241512; repository lamalab-org/secs,Per-person answers,partly stated,total score by person released; answers by task not found,notebooks/challenge_plots
+31P NMR AI,full text PMC12311896,Number of people,stated,2,model evaluation
+31P NMR AI,full text PMC12311896,Qualification,partly stated,"""experienced chemists""",model evaluation
+31P NMR AI,full text PMC12311896,Number of tasks,stated,7 (spectra in deuterated chloroform),solvent comparison table
+31P NMR AI,full text PMC12311896,Same tasks for both,stated,yes,solvent comparison table
+31P NMR AI,full text PMC12311896,Same input for both,stated,formula and spectrum for both,model evaluation
+31P NMR AI,full text PMC12311896,Scoring rule,stated,"local environment of phosphorus, up to five ranked answers",model evaluation
+31P NMR AI,full text PMC12311896,Isomer handling,not found,not found,
+31P NMR AI,full text PMC12311896,Time allowed,not found,not found,
+31P NMR AI,full text PMC12311896,Tools allowed,stated,NMR references and online databases allowed,model evaluation
+31P NMR AI,full text PMC12311896,Unanswered tasks,not found,not found,
+31P NMR AI,full text PMC12311896,Uncertainty or test,partly stated,"mean and standard deviation, no test",solvent comparison table
+31P NMR AI,full text PMC12311896,Per-person answers,not found,not released; 2 and 3 of 7 recovered from the mean and standard deviation,our calculation
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Number of people,stated,3,p. 7
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Qualification,partly stated,PhD-level chemists; field and experience not found,p. 7
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Number of tasks,stated,"16, chosen to be absent from the chemistry education data",p. 7
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Same tasks for both,stated,yes,"p. 7, Table 3"
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Same input for both,partly stated,"same formula and spectrum types; people saw raw spectra, the model automatically extracted peak lists","p. 7, pp. 11-12"
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Scoring rule,stated,top-k accuracy; people gave up to five answers,"p. 7, Table 3 (p. 8)"
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Isomer handling,not found,not found,
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Time allowed,partly stated,no limit stated; typically 10 min or more per compound,p. 7
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Tools allowed,not found,not found,
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Unanswered tasks,not found,not found,
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Uncertainty or test,partly stated,"people 62.50 +- 5.10, model 65.00 +- 3.06; meaning of +- for people and a test not found","Table 3 (p. 8), p. 4"
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Per-person answers,not found,"not released; 9, 10 and 11 of 16 recovered",our calculation
+MolPuzzle,NeurIPS 2024 proceedings PDF,Number of people,stated,6,"p. 17, B.2"
+MolPuzzle,NeurIPS 2024 proceedings PDF,Qualification,stated,chemistry graduate students who had completed a course in structure elucidation,"p. 17, B.2"
+MolPuzzle,NeurIPS 2024 proceedings PDF,Number of tasks,stated,6 questions per stage; 1 complete puzzle per person,"p. 17, B.2"
+MolPuzzle,NeurIPS 2024 proceedings PDF,Same tasks for both,stated,no; people answered a random subset,"p. 17, B.2"
+MolPuzzle,NeurIPS 2024 proceedings PDF,Same input for both,stated,formula and images of the spectra,"p. 17, B.2"
+MolPuzzle,NeurIPS 2024 proceedings PDF,Scoring rule,stated,"exact match, and similarity measures","p. 8, Table 2"
+MolPuzzle,NeurIPS 2024 proceedings PDF,Isomer handling,not found,not found,
+MolPuzzle,NeurIPS 2024 proceedings PDF,Time allowed,stated,20 min for a complete puzzle,"p. 17, B.2"
+MolPuzzle,NeurIPS 2024 proceedings PDF,Tools allowed,not found,not found,
+MolPuzzle,NeurIPS 2024 proceedings PDF,Unanswered tasks,stated,all participants submitted,"p. 17, B.2"
+MolPuzzle,NeurIPS 2024 proceedings PDF,Uncertainty or test,partly stated,"mean and standard deviation (0.667, 0.447)","p. 8, Table 2"
+MolPuzzle,NeurIPS 2024 proceedings PDF,Per-person answers,not found,not found,
+ACML,"version of record, full text PMC12264933, and Supporting Information S3",Number of people,stated,2,Supporting Information S3
+ACML,"version of record, full text PMC12264933, and Supporting Information S3",Qualification,stated,more than ten years in organic synthesis and NMR analysis,Supporting Information S3
+ACML,"version of record, full text PMC12264933, and Supporting Information S3",Number of tasks,stated,140 pairs of isomers,"Isomer Discrimination, Table 1a"
+ACML,"version of record, full text PMC12264933, and Supporting Information S3",Same tasks for both,stated,yes,Isomer Discrimination
+ACML,"version of record, full text PMC12264933, and Supporting Information S3",Same input for both,stated,same structures and spectra; choice between two candidates,Supporting Information S3
+ACML,"version of record, full text PMC12264933, and Supporting Information S3",Scoring rule,stated,share of correct choices,Table 1b
+ACML,"version of record, full text PMC12264933, and Supporting Information S3",Isomer handling,stated,structural isomers and stereoisomers reported apart,Table 1b
+ACML,"version of record, full text PMC12264933, and Supporting Information S3",Time allowed,not found,not found,
+ACML,"version of record, full text PMC12264933, and Supporting Information S3",Tools allowed,stated,no computational assistance,Supporting Information S3
+ACML,"version of record, full text PMC12264933, and Supporting Information S3",Unanswered tasks,not found,not found,
+ACML,"version of record, full text PMC12264933, and Supporting Information S3",Uncertainty or test,not found,"none found; the printed percentages do not correspond to whole numbers of the pairs listed in Table 1a, for one person or two; one human value for two people who agreed on ten pairs first and then worked apart","Tables 1a and 1b, Supporting Information S3"
+ACML,"version of record, full text PMC12264933, and Supporting Information S3",Per-person answers,not found,pairs released; answers not found,Supporting Information S3
+MACROS,arXiv 2608.14720,Number of people,stated,3,p. 8
+MACROS,arXiv 2608.14720,Qualification,partly stated,organic spectroscopists; experience not found,p. 8
+MACROS,arXiv 2608.14720,Number of tasks,not found,not found,
+MACROS,arXiv 2608.14720,Same tasks for both,stated,"same spectra without and with the model, after a four-week break",p. 8
+MACROS,arXiv 2608.14720,Same input for both,stated,raw multimodal spectra,p. 8
+MACROS,arXiv 2608.14720,Scoring rule,stated,structural similarity score (TFPS),p. 8
+MACROS,arXiv 2608.14720,Isomer handling,not found,not found,
+MACROS,arXiv 2608.14720,Time allowed,partly stated,"time taken: about 1 h alone, 10 min with the model",p. 8
+MACROS,arXiv 2608.14720,Tools allowed,not found,not found,
+MACROS,arXiv 2608.14720,Unanswered tasks,not found,not found,
+MACROS,arXiv 2608.14720,Uncertainty or test,not found,none found,p. 8
+MACROS,arXiv 2608.14720,Per-person answers,not found,not found,
+NMR agent,arXiv 2607.19406,Number of people,partly stated,people of the multimodal language model study,p. 4
+NMR agent,arXiv 2607.19406,Qualification,partly stated,"""graduate students"" in the abstract, ""human experts"" in the text","p. 1, p. 4"
+NMR agent,arXiv 2607.19406,Number of tasks,stated,15; one degraded molecule of the 16 left out and the results rescaled,"p. 4, Table 1 (p. 5)"
+NMR agent,arXiv 2607.19406,Same tasks for both,stated,yes,p. 4
+NMR agent,arXiv 2607.19406,Same input for both,partly stated,model: formula and raw 1H and 13C data; people also had IR,p. 4
+NMR agent,arXiv 2607.19406,Scoring rule,stated,exact match of canonical SMILES,p. 5
+NMR agent,arXiv 2607.19406,Isomer handling,partly stated,model scored with stereochemistry; rule for people not found,p. 5
+NMR agent,arXiv 2607.19406,Time allowed,not found,not found for people,
+NMR agent,arXiv 2607.19406,Tools allowed,not found,not found for people,
+NMR agent,arXiv 2607.19406,Unanswered tasks,not found,not found,
+NMR agent,arXiv 2607.19406,Uncertainty or test,not found,"spread printed for people (3.06, 3.06, 3.95) equals that of the model row and differs from the source (5.10, 2.95, 5.89)",Table 1 (p. 5)
+NMR agent,arXiv 2607.19406,Per-person answers,not found,as in the source study,
+NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Number of people,stated,140 undergraduates; web submissions reported apart,p. 8
+NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Qualification,stated,students of an organic chemistry laboratory course; top group chosen on the same scores,p. 9
+NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Number of tasks,stated,112 (115 in the preprint),repository README
+NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Same tasks for both,partly stated,in part; students answered different problems,glmm_output_SI
+NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Same input for both,stated,"formula for both; people saw figures, models text","p. 9, abstract"
+NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Scoring rule,stated,structure correct or not,p. 9
+NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Isomer handling,not found,not found,
+NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Time allowed,stated,no limit; 15 min per problem recommended,p. 9
+NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Tools allowed,not found,not found,
+NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Unanswered tasks,stated,only attempted problems in the denominator,p. 9
+NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Uncertainty or test,stated,mixed-effects logistic model,glmm_output_SI
+NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Per-person answers,partly stated,summary and model output only,repository

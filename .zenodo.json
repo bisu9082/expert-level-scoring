@@ -1,0 +1,37 @@
+{
+ "title": "Data and code for \"Which expert? Scoring rules behind expert-level claims in chemical identification\"",
+ "upload_type": "dataset",
+ "version": "1.0.0",
+ "access_right": "open",
+ "license": "CC-BY-4.0",
+ "creators": [
+  {
+   "name": "Yoo, Jin",
+   "orcid": "0000-0002-7738-8424",
+   "affiliation": "CBRN Defense Research Institute"
+  },
+  {
+   "name": "Lee, Doo-Hee",
+   "orcid": "0000-0002-5116-2064",
+   "affiliation": "Korea Military Academy"
+  },
+  {
+   "name": "Kim, Jeongyun",
+   "orcid": "0009-0004-1377-8572",
+   "affiliation": "Seoul National University"
+  },
+  {
+   "name": "Kang, Ku",
+   "orcid": "0000-0001-8739-218X",
+   "affiliation": "CBRN Defense Research Institute"
+  }
+ ],
+ "keywords": [
+  "chemical identification",
+  "proficiency testing",
+  "human baseline",
+  "scoring rule",
+  "artificial intelligence"
+ ],
+ "description": "Extracted tables, analysis code and figure code for a study of how scoring rules change expert accuracy in chemical identification. Data tables are under CC BY 4.0 and code is under the MIT licence."
+}

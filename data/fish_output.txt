@@ -1,0 +1,7 @@
+A recall, 5 disclosed compounds                   51.7 [33.3, 70.0]
+B recall, 27 undisclosed                          28.1 [18.8, 37.7]
+C recall, all 32                                  31.8 [21.6, 42.4]
+D recall, 26 found by at least one participant    39.1 [26.6, 52.2]
+E precision, mean over labs (lower bound)         49.3 [34.7, 62.4]
+F lab, all 32 found                                0.0 [0.0, 0.0]
+range (1, 'O') (20, 'B')

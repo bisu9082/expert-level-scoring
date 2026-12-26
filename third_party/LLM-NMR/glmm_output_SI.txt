@@ -1,0 +1,174 @@
+==============================================================================
+DATA SUMMARY
+==============================================================================
+
+'data.frame':	5434 obs. of  7 variables:
+ $ correct       : int  1 1 0 1 1 1 1 0 1 1 ...
+ $ solver_type   : chr  "Student" "Student" "Student" "Student" ...
+ $ difficulty    : chr  "easy" "easy" "easy" "easy" ...
+ $ problem_id    : int  19 9 113 18 89 122 69 44 98 38 ...
+ $ solver_id     : chr  "student_2" "student_7" "student_5" "student_1" ...
+ $ solver_type_v2: chr  "Other_Student" "Other_Student" "Other_Student" "Other_Student" ...
+ $ top_student   : int  0 0 0 0 0 0 0 0 0 0 ...
+
+--- Sample sizes by solver_type ---
+
+ GPT-4o      o1 Student 
+   2240    1680    1514 
+
+--- Sample sizes by difficulty ---
+
+  easy   hard medium 
+  2684   1129   1621 
+
+--- Cross-tabulation ---
+         
+          easy hard medium
+  GPT-4o  1060  480    700
+  o1       795  360    525
+  Student  829  289    396
+
+--- Unique solvers ---
+All Students: 140 
+Top_Student: 39 
+Other_Student: 101 
+GPT-4o: 20 
+o1: 15 
+
+--- Unique problems ---
+Total: 112 
+
+
+==============================================================================
+ANALYSIS A: All Students vs LLMs
+correct ~ solver_type + difficulty + (1 | problem_id) + (1 | solver_id)
+==============================================================================
+
+Generalized linear mixed model fit by maximum likelihood (Laplace Approximation) ['glmerMod']
+ Family: binomial  ( logit )
+Formula: correct ~ solver_type + difficulty + (1 | problem_id) + (1 |      solver_id)
+   Data: df
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   4283.2    4329.4   -2134.6    4269.2      5427 
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-15.0375  -0.3938   0.0356   0.3492  22.1730 
+
+Random effects:
+ Groups     Name        Variance Std.Dev.
+ solver_id  (Intercept) 1.568    1.252   
+ problem_id (Intercept) 4.093    2.023   
+Number of obs: 5434, groups:  solver_id, 175; problem_id, 112
+
+Fixed effects:
+                  Estimate Std. Error z value Pr(>|z|)    
+(Intercept)        0.52399    0.31069   1.687   0.0917 .  
+solver_typeGPT-4o -0.01017    0.31454  -0.032   0.9742    
+solver_typeo1      4.07401    0.36829  11.062  < 2e-16 ***
+difficultyhard    -3.62145    0.51931  -6.974 3.09e-12 ***
+difficultymedium  -2.31067    0.45462  -5.083 3.72e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) s_GPT- slvr_1 dffcltyh
+slvr_tGPT-4 -0.167                       
+solver_typ1 -0.133  0.146                
+diffcltyhrd -0.508 -0.004 -0.044         
+diffcltymdm -0.579 -0.006 -0.032  0.362  
+
+--- Odds Ratios ---
+      (Intercept) solver_typeGPT-4o     solver_typeo1    difficultyhard  difficultymedium 
+       1.68875066        0.98988040       58.79224800        0.02674391        0.09919457 
+
+--- Odds Ratios with 95% CI ---
+                         2.5 %       97.5 %
+(Intercept)        0.918558857   3.10473168
+solver_typeGPT-4o  0.534373291   1.83366800
+solver_typeo1     28.564914789 121.00608211
+difficultyhard     0.009664708   0.07400502
+difficultymedium   0.040692746   0.24180137
+
+
+==============================================================================
+ANALYSIS B: Top Students vs LLMs
+correct ~ solver_type_v2 + difficulty + (1 | problem_id) + (1 | solver_id)
+==============================================================================
+
+Generalized linear mixed model fit by maximum likelihood (Laplace Approximation) ['glmerMod']
+ Family: binomial  ( logit )
+Formula: correct ~ solver_type_v2 + difficulty + (1 | problem_id) + (1 |      solver_id)
+   Data: df_top
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   2805.2    2849.8   -1395.6    2791.2      4327 
+
+Scaled residuals: 
+     Min       1Q   Median       3Q      Max 
+-24.9528  -0.2943   0.0383   0.2866  17.1090 
+
+Random effects:
+ Groups     Name        Variance Std.Dev.
+ problem_id (Intercept) 7.0678   2.659   
+ solver_id  (Intercept) 0.0441   0.210   
+Number of obs: 4334, groups:  problem_id, 112; solver_id, 74
+
+Fixed effects:
+                     Estimate Std. Error z value Pr(>|z|)    
+(Intercept)            3.2691     0.4216   7.753 8.96e-15 ***
+solver_type_v2GPT-4o  -2.5743     0.1841 -13.981  < 2e-16 ***
+solver_type_v2o1       2.0127     0.1932  10.417  < 2e-16 ***
+difficultyhard        -4.2203     0.6911  -6.106 1.02e-09 ***
+difficultymedium      -2.6262     0.6058  -4.335 1.46e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) s__2GP sl__21 dffcltyh
+slv__2GPT-4 -0.361                       
+slvr_typ_21 -0.233  0.559                
+diffcltyhrd -0.548  0.055 -0.050         
+diffcltymdm -0.608  0.036 -0.039  0.377  
+
+--- Odds Ratios ---
+         (Intercept) solver_type_v2GPT-4o     solver_type_v2o1       difficultyhard     difficultymedium 
+         26.28721235           0.07620980           7.48367113           0.01469385           0.07234956 
+
+--- Odds Ratios with 95% CI ---
+                            2.5 %      97.5 %
+(Intercept)          11.503821075 60.06852235
+solver_type_v2GPT-4o  0.053122464  0.10933103
+solver_type_v2o1      5.124415323 10.92911680
+difficultyhard        0.003791738  0.05694199
+difficultymedium      0.022070018  0.23717513
+
+
+==============================================================================
+SESSION INFO
+==============================================================================
+
+R version 4.5.2 (2025-10-31)
+Platform: aarch64-apple-darwin20
+Running under: macOS Sonoma 14.6.1
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/New_York
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] lme4_1.1-38  Matrix_1.7-4
+
+loaded via a namespace (and not attached):
+ [1] lattice_0.22-7   splines_4.5.2    Rdpack_2.6.4     cli_3.6.5        nloptr_2.2.1     grid_4.5.2       reformulas_0.4.2 compiler_4.5.2   boot_1.3-32      rbibutils_2.4    tools_4.5.2     
+[12] nlme_3.1-168     minqa_1.2.8      Rcpp_1.1.0       rlang_1.1.6      MASS_7.3-65     

@@ -1,0 +1,63 @@
+method,prep,participant,type,found,n,pixel_pct
+LC,In-house,B,unknown,17,27,63.17
+LC,In-house,B,known,5,5,99.97
+LC,In-house,C,unknown,4,27,14.65
+LC,In-house,C,known,1,5,20.13
+LC,In-house,D,unknown,3,27,11.03
+LC,In-house,D,known,0,5,0
+LC,In-house,F,unknown,13,27,48.32
+LC,In-house,F,known,5,5,99.97
+LC,In-house,H,unknown,8,27,29.49
+LC,In-house,H,known,4,5,80.26
+LC,In-house,I,unknown,12,27,44.33
+LC,In-house,I,known,4,5,80.26
+LC,In-house,K1,unknown,10,27,37.1
+LC,In-house,K1,known,4,5,80.26
+LC,In-house,K2,unknown,9,27,33.48
+LC,In-house,K2,known,4,5,80.26
+LC,In-house,M,unknown,9,27,33.48
+LC,In-house,M,known,2,5,39.84
+LC,In-house,O,unknown,2,27,7.54
+LC,In-house,O,known,1,5,20.13
+LC,Ref (provided),A,unknown,6,27,22.25
+LC,Ref (provided),A,known,3,5,60.05
+LC,Ref (provided),B,unknown,15,27,55.56
+LC,Ref (provided),B,known,5,5,99.97
+LC,Ref (provided),C,unknown,4,27,14.65
+LC,Ref (provided),C,known,1,5,20.13
+LC,Ref (provided),D,unknown,4,27,14.65
+LC,Ref (provided),D,known,1,5,20.13
+LC,Ref (provided),E,unknown,6,27,22.38
+LC,Ref (provided),E,known,1,5,20.13
+LC,Ref (provided),F,unknown,10,27,37.1
+LC,Ref (provided),F,known,5,5,99.97
+LC,Ref (provided),I,unknown,13,27,48.32
+LC,Ref (provided),I,known,4,5,80.26
+LC,Ref (provided),K,unknown,11,27,40.72
+LC,Ref (provided),K,known,3,5,60.05
+LC,Ref (provided),L,unknown,1,27,3.42
+LC,Ref (provided),L,known,2,5,39.84
+LC,Ref (provided),M,unknown,9,27,33.48
+LC,Ref (provided),M,known,2,5,39.84
+LC,Ref (provided),N,unknown,11,27,40.72
+LC,Ref (provided),N,known,4,5,80.26
+LC,Ref (provided),O,unknown,1,27,3.42
+LC,Ref (provided),O,known,0,5,0
+LC,Ref (pcp),A,unknown,6,27,22.25
+LC,Ref (pcp),A,known,3,5,60.05
+LC,Ref (pcp),K,unknown,11,27,40.72
+LC,Ref (pcp),K,known,4,5,80.26
+LC,Ref (pcp),N,unknown,12,27,44.33
+LC,Ref (pcp),N,known,4,5,80.26
+GC,In-house,G,unknown,2,14,14.32
+GC,In-house,G,known,1,5,20.16
+GC,Ref (provided),G,unknown,2,14,14.2
+GC,Ref (provided),G,known,2,5,39.77
+GC,Ref (provided),H,unknown,7,14,49.95
+GC,Ref (provided),H,known,3,5,59.88
+GC,Ref (provided),N,unknown,2,14,14.2
+GC,Ref (provided),N,known,0,5,0
+GC,Ref (provided),O,unknown,5,14,35.68
+GC,Ref (provided),O,known,1,5,20.16
+GC,Ref (pcp),N,unknown,3,14,21.4
+GC,Ref (pcp),N,known,1,5,20.16

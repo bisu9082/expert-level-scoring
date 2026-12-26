@@ -1,0 +1,11 @@
+POOLED 225 lab-tests 1562 items {'reported': 89.5, 'scored': 79.0, 'scored_FP0': 77.3, 'all_scored': 49.8, 'all_correct': 49.3}
+  lab-cluster 95% CI reported 85.8 92.9
+  lab-cluster 95% CI scored 71.9 85.5
+  lab-cluster 95% CI scored_FP0 70.2 84.0
+  lab-cluster 95% CI all_scored 38.5 62.0
+  lab-cluster 95% CI all_correct 38.2 61.4
+labs 47
+late or missing reports counted as misses 229 {'reported': 87.9, 'scored': 77.6, 'scored_FP0': 76.0, 'all_scored': 48.9, 'all_correct': 48.5}
+four pilot tests only {'reported': 87.7, 'scored': 80.9, 'scored_FP0': 78.3, 'all_scored': 43.0, 'all_correct': 43.0}
+test 50 row with 5 read as 2 89.3
+reported minus all_correct, range over tests 0.0 67.0

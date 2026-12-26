@@ -1,0 +1,14 @@
+RECONCILE SM-3 Fentanyl annex 12 official 12 annex-only [] official-only []
+RECONCILE SM-4 3-MMC annex 50 official 50 annex-only [] official-only []
+SM-4 FP that are positional isomers 59 of 65
+isomer reporters by 3-MMC mark Counter({'neg': 46, 'pos': 8, 'anp': 5})
+labs 294
+A item, target reported (ANP = wrong)       94.6  [93.3, 95.9]
+B item, ANP excluded                        95.2  [94.0, 96.4]
+C item, zero if any FP in sample            92.1  [90.3, 93.8]
+D lab, all five targets                     76.9  [71.8, 81.6]
+E lab, all targets and no FP                71.1  [65.6, 76.2]
+F lab, targets + caffeine, no FP            69.0  [63.6, 74.1]
+G lab, D but any MMC isomer accepted        94.2  [91.5, 96.6]
+per target {'SM-1 Cocaine': 99.7, 'SM-2 3,4-Meth': 99.0, 'SM-3 Heroin': 98.6, 'SM-3 Fentanyl': 95.9, 'SM-4 3-methyl': 79.9}
+3-MMC pos but FP-listed isomer 8 laboratories

@@ -1,0 +1,5 @@
+all six                            humans  25.8%  model 30%  gap +4.2 points
+two postdocs                       humans  42.5%  model 30%  gap -12.5 points
+three PhD students                 humans  15.0%  model 30%  gap +15.0 points
+best person                        humans  45.0%  model 30%  gap -15.0 points
+people beaten by the model 4 of 6
