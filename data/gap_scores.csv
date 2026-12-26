@@ -1,0 +1,22 @@
+paper,cite,what_changes,setting,ai,human,n_tasks,headline,source
+Multimodal LM,alberts2025human,guesses accepted,Top-1,65.00,62.50,16,1,Table 3
+Multimodal LM,alberts2025human,guesses accepted,Top-2,72.50,77.08,16,0,Table 3
+Multimodal LM,alberts2025human,guesses accepted,Top-5,76.25,79.17,16,0,Table 3
+NMR agent,nmragent2026,guesses accepted,Top-1,71.11,66.67,15,1,Table 1
+NMR agent,nmragent2026,guesses accepted,Top-2,75.56,82.21,15,0,Table 1
+NMR agent,nmragent2026,guesses accepted,Top-5,77.78,84.45,15,0,Table 1
+31P NMR AI,alberts2025p31,guesses accepted,Top-1,60.00,35.71,7,1,solvent comparison table
+31P NMR AI,alberts2025p31,guesses accepted,Top-2,62.86,49.99,7,0,solvent comparison table
+31P NMR AI,alberts2025p31,guesses accepted,Top-5,68.57,49.99,7,0,solvent comparison table
+SECS,mirza2026secs,people counted,all six,30.00,25.83,20,1,authors' repository
+SECS,mirza2026secs,people counted,postdocs (2),30.00,42.50,20,0,authors' repository
+SECS,mirza2026secs,people counted,PhD students (3),30.00,15.00,20,0,authors' repository
+SECS,mirza2026secs,people counted,over five years (3),30.00,35.00,20,0,authors' repository
+ACML,wang2025acml,isomer type and spectrum,1H structural,82.6,78.0,,0,Table 1b
+ACML,wang2025acml,isomer type and spectrum,1H stereo,51.6,51.6,,0,Table 1b
+ACML,wang2025acml,isomer type and spectrum,13C structural,82.9,51.9,,0,Table 1b
+ACML,wang2025acml,isomer type and spectrum,13C stereo,60.0,57.1,,0,Table 1b
+MolPuzzle,guo2024molpuzzle,credit for near misses,exact match,1.4,66.7,,1,Table 2
+MolPuzzle,guo2024molpuzzle,credit for near misses,MACCS similarity,43.1,98.5,,0,Table 2
+MolPuzzle,guo2024molpuzzle,credit for near misses,RDKit similarity,29.3,79.5,,0,Table 2
+MolPuzzle,guo2024molpuzzle,credit for near misses,Morgan similarity,23.2,81.0,,0,Table 2

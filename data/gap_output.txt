@@ -1,0 +1,51 @@
+GAPS (AI minus human, points; in brackets, tasks)
+Multimodal LM  sign changes        range -4.58 to +2.50 width 7.08 | Top-1 +2.50 [+0.40], Top-2 -4.58 [-0.73], Top-5 -2.92 [-0.47]
+NMR agent      sign changes        range -6.67 to +4.44 width 11.11 | Top-1 +4.44 [+0.67], Top-2 -6.65 [-1.00], Top-5 -6.67 [-1.00]
+31P NMR AI     same side or level  range +12.87 to +24.29 width 11.42 | Top-1 +24.29 [+1.70], Top-2 +12.87 [+0.90], Top-5 +18.58 [+1.30]
+SECS           sign changes        range -12.50 to +15.00 width 27.50 | all six +4.17 [+0.83], postdocs (2) -12.50 [-2.50], PhD students (3) +15.00 [+3.00], over five years (3) -5.00 [-1.00]
+ACML           same side or level  range +0.00 to +31.00 width 31.00 | 1H structural +4.60, 1H stereo +0.00, 13C structural +31.00, 13C stereo +2.90
+MolPuzzle      same side or level  range -65.30 to -50.20 width 15.10 | exact match -65.30, MACCS similarity -55.40, RDKit similarity -50.20, Morgan similarity -57.80
+
+REMOVAL of m tasks with unknown answers: possible gap
+Multimodal LM Top-1 reported +2.50 | one removed -4.00 to +9.33 | smallest number that could reverse the order 1
+Multimodal LM Top-2 reported -4.58 | one removed -11.55 to +1.78 | smallest number that could reverse the order 1
+Multimodal LM Top-5 reported -2.92 | one removed -9.78 to +3.55 | smallest number that could reverse the order 1
+31P NMR AI Top-1 reported +24.29 | one removed +11.67 to +45.01 | smallest number that could reverse the order 2
+31P NMR AI Top-2 reported +12.87 | one removed -1.65 to +31.68 | smallest number that could reverse the order 1
+31P NMR AI Top-5 reported +18.58 | one removed +5.01 to +38.34 | smallest number that could reverse the order 2
+SECS all six reported +4.17 | one removed -0.87 to +9.65 | smallest number that could reverse the order 1
+
+NMR AGENT, 15 molecules, human score if none / all three had solved the removed molecule
+best agent Top-1 agent 71.11 humans 66.67 or 60.00 gap +4.44 to +11.11
+best agent Top-2 agent 75.56 humans 82.22 or 75.56 gap -6.66 to +0.00
+best agent Top-5 agent 77.78 humans 84.44 or 77.78 gap -6.66 to +0.00
+second agent Top-1 agent 66.67 humans 66.67 or 60.00 gap +0.00 to +6.67
+second agent Top-2 agent 71.11 humans 82.22 or 75.56 gap -11.11 to -4.45
+second agent Top-5 agent 71.11 humans 84.44 or 77.78 gap -13.33 to -6.67
+
+SECS equivalence, model score fixed, people vary (one-sample t, two one-sided tests)
+all six              gap +4.17 90% CI -7.30 to 15.63 equivalence threshold 15.63 | 5:0.4446 10:0.1761 15:0.0576 20:0.0194 25:0.0073
+over five years (3)  gap -5.00 90% CI -27.30 to 17.30 equivalence threshold 27.30 | 5:0.5000 10:0.2900 15:0.1603 20:0.0942 25:0.0601
+postdocs (2)         gap -12.50 90% CI -28.28 to 3.28 equivalence threshold 28.28 | 5:0.8976 10:0.7500 15:0.2500 20:0.1024 25:0.0628
+PhD students (3)     gap +15.00 90% CI 6.57 to 23.43 equivalence threshold 23.43 | 5:0.9629 10:0.8873 15:0.5000 20:0.1127 25:0.0371
+panels of 2 drawn from the six: 15, model ahead 9, level 2, behind 4; gap -12.5 to +17.5
+panels of 3 drawn from the six: 20, model ahead 15, level 1, behind 4; gap -6.7 to +15.0
+
+ALL PANELS drawn from the six chemists; equivalence as above. Subsets overlap, so shares are no estimates for other experts.
+size 2: 15 panels, model ahead 9, level 2, behind 4; pass at 15 0, at 20 0; gap -12.5 to +17.5
+size 3: 20 panels, model ahead 15, level 1, behind 4; pass at 15 0, at 20 2; gap -6.7 to +15.0
+size 4: 15 panels, model ahead 11, level 2, behind 2; pass at 15 0, at 20 6; gap -2.5 to +12.5
+size 5: 6 panels, model ahead 6, level 0, behind 0; pass at 15 1, at 20 6; gap +1.0 to +8.0
+size 6: 1 panels, model ahead 1, level 0, behind 0; pass at 15 0, at 20 1; gap +4.2 to +4.2
+
+NMR AGENT Top-1, by number of the three chemists who had solved the removed molecule
+solved by 0: people 66.67 gap +4.44 tasks 0.67
+solved by 1: people 64.44 gap +6.67 tasks 1.00
+solved by 2: people 62.22 gap +8.89 tasks 1.33
+solved by 3: people 60.00 gap +11.11 tasks 1.67
+
+MODEL VERSIONS, gap at Top-1, Top-2, Top-5
+Multimodal LM fine-tuned: -16.25 -20.83 -4.17
+Multimodal LM + 600 samples: -6.25 -12.08 -1.67
+NMR agent gpt-5.4: +0.00 -11.10 -13.34
+NMR agent qwen3.5-122b: -31.11 -44.43 -40.01

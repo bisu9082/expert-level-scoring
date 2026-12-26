@@ -1,0 +1,6 @@
+OPCW reported chemical 89.5 laboratory 60.9
+OPCW scored chemical 79.0 laboratory 49.8
+OPCW scored, FP penalised chemical 77.3 laboratory 49.3
+OPCW evidence rule: chemical -10.5 laboratory -11.1 ratio 1.1
+OPCW false positive: chemical -1.7 laboratory -0.4 ratio 0.3
+results rated F 7 of these complete 1

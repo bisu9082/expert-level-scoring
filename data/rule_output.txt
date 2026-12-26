@@ -1,0 +1,68 @@
+EFFECT of one rule at each unit, points [95% bootstrap interval]; ratio laboratory/substance
+not run excluded           2022-1 substance +1.81 [0.87, 2.93] laboratory +5.70 [3.07, 8.77] ratio 3.1
+not run excluded           2022-2 substance +1.74 [0.86, 2.84] laboratory +5.53 [2.51, 9.05] ratio 3.2
+not run excluded           2023-1 substance +1.05 [0.48, 1.72] laboratory +3.50 [1.56, 5.84] ratio 3.3
+not run excluded           2023-2 substance +0.39 [0.08, 0.85] laboratory +1.44 [0.00, 3.35] ratio 3.7
+not run excluded           2024-1 substance +1.01 [0.47, 1.70] laboratory +4.33 [1.97, 7.09] ratio 4.3
+not run excluded           2024-2 substance +0.63 [0.11, 1.27] laboratory +2.17 [0.43, 4.35] ratio 3.4
+not run excluded           2025-1 substance +0.58 [0.26, 0.97] laboratory +2.04 [0.68, 3.74] ratio 3.5
+false positive penalised   2022-1 substance -2.46 [-3.60, -1.40] laboratory -6.58 [-10.09, -3.51] ratio 2.7
+false positive penalised   2022-2 substance -2.51 [-3.89, -1.26] laboratory -6.03 [-9.55, -3.02] ratio 2.4
+false positive penalised   2023-1 substance -1.75 [-2.82, -0.88] laboratory -3.50 [-5.84, -1.56] ratio 2.0
+false positive penalised   2023-2 substance -2.79 [-4.15, -1.59] laboratory -6.70 [-10.53, -3.35] ratio 2.4
+false positive penalised   2024-1 substance -2.68 [-4.17, -1.42] laboratory -6.69 [-9.84, -3.94] ratio 2.5
+false positive penalised   2024-2 substance -1.41 [-2.39, -0.65] laboratory -3.48 [-6.09, -1.30] ratio 2.5
+false positive penalised   2025-1 substance -2.52 [-3.54, -1.56] laboratory -5.78 [-8.50, -3.40] ratio 2.3
+positional isomer accepted 2022-1 substance +0.00 [0.00, 0.00] laboratory +0.00 [0.00, 0.00]
+positional isomer accepted 2022-2 substance +0.00 [0.00, 0.00] laboratory +0.00 [0.00, 0.00]
+positional isomer accepted 2023-1 substance +0.00 [0.00, 0.00] laboratory +0.00 [0.00, 0.00]
+positional isomer accepted 2023-2 substance +0.00 [0.00, 0.00] laboratory +0.00 [0.00, 0.00]
+positional isomer accepted 2024-1 substance +0.00 [0.00, 0.00] laboratory +0.00 [0.00, 0.00]
+positional isomer accepted 2024-2 substance +0.00 [0.00, 0.00] laboratory +0.00 [0.00, 0.00]
+positional isomer accepted 2025-1 substance +3.47 [2.65, 4.35] laboratory +17.35 [13.27, 21.77] ratio 5.0
+same formula accepted      2022-1 substance +0.00 [0.00, 0.00] laboratory +0.00 [0.00, 0.00]
+same formula accepted      2022-2 substance +0.00 [0.00, 0.00] laboratory +0.00 [0.00, 0.00]
+same formula accepted      2023-1 substance +0.00 [0.00, 0.00] laboratory +0.00 [0.00, 0.00]
+same formula accepted      2023-2 substance +0.00 [0.00, 0.00] laboratory +0.00 [0.00, 0.00]
+same formula accepted      2024-1 substance +0.00 [0.00, 0.00] laboratory +0.00 [0.00, 0.00]
+same formula accepted      2024-2 substance +0.11 [0.00, 0.33] laboratory +0.43 [0.00, 1.30] ratio 4.0
+same formula accepted      2025-1 substance +3.47 [2.65, 4.35] laboratory +17.35 [13.27, 21.77] ratio 5.0
+
+UNIT laboratory minus substance
+2022-1 -9.211
+2022-2 -7.538
+2023-1 -6.712
+2023-2 -9.569
+2024-1 -7.008
+2024-2 -6.630
+2025-1 -17.755
+
+SPREAD over the 16 combinations (exact or positional)
+2022-1 16 80.7 to 98.3 spread 17.6 | lowest ('laboratory', 'exact', 'miss', 'penalised') | highest ('substance', 'exact', 'excluded', 'ignored')
+2022-2 16 83.4 to 98.7 spread 15.3 | lowest ('laboratory', 'exact', 'miss', 'penalised') | highest ('substance', 'exact', 'excluded', 'ignored')
+2023-1 16 87.2 to 98.4 spread 11.3 | lowest ('laboratory', 'exact', 'miss', 'penalised') | highest ('substance', 'exact', 'excluded', 'ignored')
+2023-2 16 80.9 to 97.5 spread 16.7 | lowest ('laboratory', 'exact', 'miss', 'penalised') | highest ('substance', 'exact', 'excluded', 'ignored')
+2024-1 16 83.9 to 98.6 spread 14.7 | lowest ('laboratory', 'exact', 'miss', 'penalised') | highest ('substance', 'exact', 'excluded', 'ignored')
+2024-2 16 86.5 to 97.3 spread 10.7 | lowest ('laboratory', 'exact', 'miss', 'penalised') | highest ('substance', 'exact', 'excluded', 'ignored')
+2025-1 16 71.1 to 98.4 spread 27.3 | lowest ('laboratory', 'exact', 'miss', 'penalised') | highest ('substance', 'positional', 'excluded', 'ignored')
+
+2025-1, all combinations
+substance exact miss ignored 94.6
+substance exact miss penalised 92.1
+laboratory exact miss ignored 76.9
+laboratory exact miss penalised 71.1
+substance exact excluded ignored 95.2
+substance exact excluded penalised 92.7
+laboratory exact excluded ignored 78.9
+laboratory exact excluded penalised 71.4
+substance positional miss ignored 98.1
+substance positional miss penalised 96.1
+laboratory positional miss ignored 94.2
+laboratory positional miss penalised 89.8
+substance positional excluded ignored 98.4
+substance positional excluded penalised 96.4
+laboratory positional excluded ignored 94.6
+laboratory positional excluded penalised 90.1
+
+RANK of 2025-1 among seven rounds, by combination
+{('laboratory', 'exact', 7): 4, ('laboratory', 'positional', 1): 3, ('laboratory', 'positional', 3): 1, ('substance', 'exact', 7): 4, ('substance', 'positional', 1): 2, ('substance', 'positional', 2): 1, ('substance', 'positional', 4): 1}

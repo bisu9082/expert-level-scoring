@@ -1,6 +1,6 @@
-# Data and code: scoring rules behind expert-level claims in chemical identification
+# Data and code: sensitivity of human–AI performance comparisons to scoring rules in chemical identification
 
-Material for the manuscript "Which expert? Scoring rules behind expert-level claims in chemical identification" (J. Yoo, D.-H. Lee, J. Kim, K. Kang).
+Material for the manuscript "Sensitivity of human–AI performance comparisons to scoring rules in chemical identification" (J. Yoo, D.-H. Lee, J. Kim, K. Kang).
 
 ## Reproduce
 
@@ -8,27 +8,34 @@ Run everything from the repository root with Python 3.
 
 ```
 pip install -r requirements.txt
-python code/opcw_estimands.py                       # OPCW tests 46 to 58, four definitions
+python code/gap_sensitivity.py > data/gap_output.txt     # model minus people, every setting with both scores
+python code/secs_which_expert.py                          # who is counted as an expert
+python code/recover_scores.py                             # scores recovered from means and deviations
+python code/a3_a7_rescale.py                              # one human data set used in two papers
+python code/opcw_estimands.py                             # OPCW tests 46 to 58, four definitions
+python code/opcw_rules.py                                 # the same tests, effects by chemical and by laboratory
 python code/fish_estimands.py data/fish_fig3_counts.csv
-python code/secs_which_expert.py                    # who is counted as an expert
-python code/recover_scores.py                       # scores recovered from means and deviations
-python code/a3_a7_rescale.py                        # one human data set used in two papers
-python code/miss_clustering.py                      # do misses gather in few laboratories?
-python code/figures.py                              # Figs 1 to 5 and Supplementary Fig. 1
-python code/check_results.py [path/to/main.tex]     # recomputes the numbers in the Results
+python code/miss_clustering.py                            # do misses gather in few laboratories?
+python code/figures_main.py                               # Figs 1 to 5 and Supplementary Figs 1 to 3
+python code/check_results.py [path/to/main.tex]           # recomputes the numbers in the paper
 ```
 
-Without a path, `check_results.py` recomputes the numbers and compares them with the values quoted in the paper. With the LaTeX source it also checks that the text states them.
+Without a path, `check_results.py` prints the statements it computes. With the LaTeX source it checks that the text contains them. Checks that need UNODC results by laboratory are skipped if these have not been rebuilt (see below).
 
 ## Data
 
 | File | Content | Source |
 |---|---|---|
 | `data/opcw_pt.csv` | 225 laboratory results in 13 proficiency tests | public notes of the OPCW Director-General; document numbers in column `doc` |
-| `data/ice_rounds_estimands.csv` | accuracy in seven UNODC rounds under six definitions, 95% bootstrap intervals | UNODC summary reports, seized materials, 2022/1 to 2025/1 |
+| `data/gap_scores.csv` | scores of model and people for every setting in which a paper gives both | the papers named in the file, with table |
+| `data/unodc_estimates.csv` | accuracy in seven UNODC rounds under seven definitions, 95% bootstrap intervals; the only source of these values in the paper | UNODC summary reports, seized materials, 2022/1 to 2025/1 |
+| `data/rule_combinations.csv` | the same rounds under every combination of four rules | same reports |
+| `data/unodc_expected.csv` | share of laboratories expected to find every target if misses were independent | same reports |
 | `data/ice_rounds_misses.csv` | laboratories that missed each target, and laboratories with every target, by round | same reports |
 | `data/fish_fig3_counts.csv` | compounds found by each participant | read from Fig. 3 of Duerig et al. 2023, doi 10.1016/j.envint.2023.108288, CC BY 4.0 |
 | `data/reporting_items.csv`, `data/reporting_codes.csv` | 12 items extracted from eight AI papers; 2 stated, 1 partly stated, 0 not found | the papers named in the file |
+| `data/reporting_differs.csv` | stated conditions that differ between people and model | the same papers |
+| `data/secs_panels.csv` | gap and equivalence test for all 57 panels of two to six SECS chemists | scores in github.com/lamalab-org/secs |
 | `data/*_output.txt` | printed output of the scripts | |
 | `search/` | search scripts and record counts | |
 | `third_party/LLM-NMR/` | mixed-model output released by the NMR-Challenge study, unchanged | github.com/ATOMSLab/LLM-NMR, MIT licence |
@@ -41,6 +48,9 @@ Without a path, `check_results.py` recomputes the numbers and compares them with
 python ../code/ice_extract2.py src/ice ice_all
 python ../code/ice_isomers.py
 python ../code/ice_rounds.py
+python ../code/ice_status.py
+cd ..
+python code/rule_interactions.py > data/rule_output.txt
 ```
 
 ## Use of AI
@@ -50,3 +60,7 @@ Claude Opus 5.6 (Anthropic) was used to search, extract and write the code. The 
 ## Licence
 
 Code: MIT (`LICENSE`). Data tables: CC BY 4.0.
+
+## Versions
+
+1.1.0 adds the gaps between model and people, the combinations of scoring rules, three levels of the isomer rule and new figures. UNODC values and intervals now come from one bootstrap run. Versions 1.0.0 to 1.0.2 belong to an earlier form of the manuscript.

@@ -27,7 +27,7 @@ Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differen
 Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Qualification,partly stated,PhD-level chemists; field and experience not found,p. 7
 Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Number of tasks,stated,"16, chosen to be absent from the chemistry education data",p. 7
 Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Same tasks for both,stated,yes,"p. 7, Table 3"
-Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Same input for both,partly stated,"same formula and spectrum types; people saw raw spectra, the model automatically extracted peak lists","p. 7, pp. 11-12"
+Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Same input for both,stated,"same formula and spectrum types; people saw raw spectra, the model automatically extracted peak lists","p. 7, pp. 11-12"
 Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Scoring rule,stated,top-k accuracy; people gave up to five answers,"p. 7, Table 3 (p. 8)"
 Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Isomer handling,not found,not found,
 Multimodal language model,"workshop version (NeurIPS 2025, OpenReview); differences from the ChemRxiv version not checked",Time allowed,partly stated,no limit stated; typically 10 min or more per compound,p. 7
@@ -75,13 +75,13 @@ NMR agent,arXiv 2607.19406,Number of people,partly stated,people of the multimod
 NMR agent,arXiv 2607.19406,Qualification,partly stated,"""graduate students"" in the abstract, ""human experts"" in the text","p. 1, p. 4"
 NMR agent,arXiv 2607.19406,Number of tasks,stated,15; one degraded molecule of the 16 left out and the results rescaled,"p. 4, Table 1 (p. 5)"
 NMR agent,arXiv 2607.19406,Same tasks for both,stated,yes,p. 4
-NMR agent,arXiv 2607.19406,Same input for both,partly stated,model: formula and raw 1H and 13C data; people also had IR,p. 4
+NMR agent,arXiv 2607.19406,Same input for both,stated,model: formula and raw 1H and 13C data; people also had IR,p. 4
 NMR agent,arXiv 2607.19406,Scoring rule,stated,exact match of canonical SMILES,p. 5
 NMR agent,arXiv 2607.19406,Isomer handling,partly stated,model scored with stereochemistry; rule for people not found,p. 5
 NMR agent,arXiv 2607.19406,Time allowed,not found,not found for people,
 NMR agent,arXiv 2607.19406,Tools allowed,not found,not found for people,
 NMR agent,arXiv 2607.19406,Unanswered tasks,not found,not found,
-NMR agent,arXiv 2607.19406,Uncertainty or test,not found,"spread printed for people (3.06, 3.06, 3.95) equals that of the model row and differs from the source (5.10, 2.95, 5.89)",Table 1 (p. 5)
+NMR agent,arXiv 2607.19406,Uncertainty or test,partly stated,"spread printed for people (3.06, 3.06, 3.95) equals that of the model row and differs from the source (5.10, 2.95, 5.89)",Table 1 (p. 5)
 NMR agent,arXiv 2607.19406,Per-person answers,not found,as in the source study,
 NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Number of people,stated,140 undergraduates; web submissions reported apart,p. 8
 NMR-Challenge for LLMs,ChemRxiv version 2; repository ATOMSLab/LLM-NMR,Qualification,stated,students of an organic chemistry laboratory course; top group chosen on the same scores,p. 9

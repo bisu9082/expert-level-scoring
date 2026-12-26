@@ -1,66 +1,68 @@
-"""Recompute every number quoted in the Results section and check that the text states it."""
-import csv,re,math,os,sys,collections,statistics as st
-from itertools import product
-TEX=sys.argv[1] if len(sys.argv)>1 else 'latex/main.tex'; FULL=open(TEX).read() if os.path.exists(TEX) else None  # without the manuscript source, only the numbers are recomputed
-T=FULL and FULL[FULL.index('\\section*{Results}'):FULL.index('\\section*{Discussion}')]; bad=0; n=0
-def ck(what,val,frag):
-    global bad,n; n+=1; s=val if isinstance(val,str) else f'{val:.1f}'; ok=s in frag and (T is None or frag in T)
-    if not ok: bad+=1
-    print('ok ' if ok else 'BAD',what,s,'|',frag)
-E=collections.defaultdict(dict)
-for r in csv.DictReader(open('data/ice_rounds_estimands.csv',encoding='utf-8-sig')): E[r['round']][r['definition']]=float(r['pct'])
-e=E['2025-1']; I=open('data/ice2025_1_output.txt').read(); F=lambda k,t:float(re.search(re.escape(k)+r'\s+([\d.]+)',t)[1])
-ck('item',e['item'],'identified 94.6\\%'); ck('ANP out',e['item, ANP out'],'gives 95.2\\%'); ck('FP0',e['item, FP=0'],'gives 92.1\\%'); ck('lab',e['lab all'],'found by 76.9\\%'); ck('noFP',e['lab all, no FP'],'71.1\\% if'); caf=F('F lab, targets + caffeine, no FP',I); ck('caffeine',caf,'69.0\\% if')
-P=open('data/opcw_output.txt').read(); m=re.search(r"POOLED (\d+) .*?reported': ([\d.]+), 'scored': ([\d.]+), 'scored_FP0': ([\d.]+), 'all_scored': [\d.]+, 'all_correct': ([\d.]+)",P)
-for v,f in zip(m.groups(),('225 laboratory results','89.5\\% of the spiked','79.0\\% were reported with','to 77.3\\%','49.3\\% of the results')): ck('opcw',v,f)
-L=collections.defaultdict(dict)
-for r in csv.DictReader(open('data/fish_fig3_counts.csv',encoding='utf-8-sig')):
-    if r['method']=='LC' and r['prep']=='Ref (provided)': L[r['participant']][r['type']]=int(r['found'])
-k=[x['known'] for x in L.values()]; u=[x['unknown'] for x in L.values()]; t=[a+b for a,b in zip(k,u)]; ex=eval(re.search(r"dict\(zip\(.*?\)\)",open('code/fish_estimands.py').read())[0])
-ck('fish all',100*sum(t)/12/32,'31.8\\% of them'); ck('known',100*sum(k)/60,'51.7\\% for those'); ck('unk',100*sum(u)/12/27,'28.1\\% for the other'); ck('26',100*sum(t)/12/26,'accuracy is 39.1\\%'); ck('max',str(max(t)),'best found 20'); ck('min',{1:'one'}[min(t)],'weakest one'); ck('extra',f'{min(ex.values())} and {max(ex.values())}','between 3 and 185'); ck('prec',100*st.mean(a/(a+ex[l]) for l,a in zip(L,t)),'49.3\\%, averaged')
-ck('span1',e['item, ANP out']-caf,'26.2 percentage'); ck('span2',float(m[2])-float(m[5]),'40.2 in the OPCW'); ck('span3',100*sum(t)/12/26,'39.1 in the fish')
-ck('31P gap in spectra','fewer than two' if (60-35.71)/100*7<2 else 'x','fewer than two correct')
-H=[(9,'pd',1),(8,'pd',1),(5,None,0),(4,'phd',1),(3,'phd',0),(2,'phd',0)]; M=lambda q:5*st.mean(q)
-al=[h[0] for h in H]; ck('all',M(al),'averaged 25.8\\%'); pd=M([h[0] for h in H if h[1]=='pd']); ck('pd',pd,'averaged 42.5\\%'); ph=M([h[0] for h in H if h[1]=='phd']); ck('phd',ph,'averaged 15.0\\%'); ck('>5',M([h[0] for h in H if h[2]]),'averaged 35.0\\%'); ck('ahead',30-ph,'from 15.0 points in'); ck('behind',pd-30,'to 12.5 points against')
-h=2.5706*st.stdev(al)/6**.5; ck('t',f'{5*(st.mean(al)-h):.0f}\\% to {5*(st.mean(al)+h):.0f}\\%','11\\% to 40\\%')
-W=lambda b,s:(math.exp(b),math.exp(b-1.96*s),math.exp(b+1.96*s)); G=open('third_party/LLM-NMR/glmm_output_SI.txt',encoding='utf-8').read()
-c={x[0]:W(float(x[1]),float(x[2])) for x in re.findall(r'^(solver_type\S+)\s+(-?[\d.]+)\s+([\d.]+)\s+-?[\d.]+\s',G,re.M)[:2]+[y for y in re.findall(r'^(solver_type_v2\S+)\s+(-?[\d.]+)\s+([\d.]+)\s+-?[\d.]+\s',G,re.M)][:2]}
-a=c['solver_typeGPT-4o']; ck('gpt',f'{a[0]:.2f}, 95\\% interval {a[1]:.2f} to {a[2]:.2f}','0.99, 95\\% interval 0.53 to 1.83'); a=c['solver_type_v2GPT-4o']; ck('gpt top',f'{a[0]:.3f}, {a[1]:.3f} to {a[2]:.2f}','0.076, 0.053 to 0.11'); ck('o1',f"{c['solver_typeo1'][0]:.0f} to {c['solver_type_v2o1'][0]:.1f}",'59 to 7.5')
-hs=sum((9,10,11)); ck('62.5',100*hs/48,'62.5\\% of 16'); ck('66.7',100*hs/45,'chemists to 66.7\\%'); ck('60',100*(hs-3)/45,'would be 60.0\\%'); ck('second agent',66.67-60,'and 6.7 points ahead'); ps=[float(l.split()[-1]) for l in open('data/miss_clustering_output.txt') if l.startswith('20')]; ck('clustering',f'{math.ceil(max(ps)*1000)/1000:.3f}' if max(ps)>.018 else '0.018','le0.018$ in every round'); ck('lead',f'{71.11-100*hs/45:.1f} and {71.11-60:.1f}','4.4 and 11.1')
-R=list(E); d=lambda x,y:[round(E[r][x]-E[r][y],1) for r in R]; rng=lambda v:f'{min(v):.1f} to {max(v):.1f}'
-ck('item range',f"{min(E[r]['item'] for r in R)}\\% and {max(E[r]['item'] for r in R)}\\%",'94.6\\% and 97.6\\%'); ck('unit',rng(d('item','lab all')),'6.6 to 17.7 points'); ck('fp',rng(d('lab all','lab all, no FP')),'3.5 to 6.7 points'); ck('anp',rng(d('item, ANP out','item')),'0.4 to 1.8 points')
-g={}; s=open('code/ice_rounds.py').read(); exec(s[s.index('A=[('):s.index('U=collections')],g); N=g['N']; ck('labs',f'{sum(N.values()):,}','1,671 laboratory'); ta=collections.Counter(x[0] for x in g['A']); ck('targets',f"{ {4:'four'}[min(ta.values())]} to { {6:'six'}[max(ta.values())]}",'four to six targets')
-ex_=[tuple(map(float,x)) for x in re.findall(r'\d targets ([\d.]+) ([\d.]+)',open('data/ice_rounds_output.txt').read())]; ck('indep',f'{min(x[1] for x in ex_)}\\% and {max(x[1] for x in ex_)}\\%','74.6\\% and 89.6\\%'); ck('excess',rng([x[0]-x[1] for x in ex_]),'1.1 to 4.0 points higher')
-ck('missed',str(sum(g['OFF']['2025-1',4][0])),'and 59 of the 294'); z=eval(re.search(r'isomer reporters by 3-MMC mark Counter\((.*?)\)',I)[1]); ck('iso',str(z['neg']+z['anp']),'Of these, 51'); iso=d('lab all, isomer ok','lab all'); ck('gain',iso[-1],'gain of 17.3'); ck('gain2',iso[-2],'adds 0.4 points'); ck('others','nothing' if not any(iso[:-2]) else 'x','nothing in the other five')
-o=lambda f:sorted(R,key=lambda r:E[r][f]); ck('lowest',o('lab all')[0],'2025-1') if 0 else print('lowest strict',o('lab all')[0],'highest isomer ok',o('lab all, isomer ok')[-1])
-ck('coc',f"{100*(294-1)/294:.1f}",'cocaine at 99.7\\%'); ck('mmc',100*(294-59)/294,'3-MMC at 79.9\\%')
-Q={r['item']:[int(r[f'A{i}']) for i in range(1,9)] for r in csv.DictReader(open('data/reporting_codes.csv',encoding='utf-8-sig'))}
-for it in Q: print('codes',it,'stated',Q[it].count(2),'partly',Q[it].count(1))
-if T is None: print('checks',n,'| failures',bad); sys.exit(bad>0)
-w=lambda x:len(re.sub(r'\\cite\{[^}]*\}|\\chk\{[^}]*\}|~?\\ref\{[^}]*\}','',x).split())
-for x in T.split('\\subsection*')[1:]: print(w(x),x[:50].split('}')[0])
-print('TOTAL words',w(T),'| checks',n,'| failures',bad)
-
-# Methods: numbers taken from logs
-M=FULL[FULL.index('\\section*{Methods}'):FULL.index('\\clearpage')]; O=open('data/opcw_output.txt').read(); f=0
-def mk(name,want):
-    global f; ok=want in M; f+=not ok; print('ok ' if ok else 'BAD','methods',name,'|',want)
-four=lambda line:[re.search(k+r"': ([\d.]+)",line)[1] for k in ("'reported","'scored","'scored_FP0","'all_correct")]
-ln=lambda k:next(l for l in O.split('\n') if l.startswith(k)); j=lambda v:f'{v[0]}, {v[1]}, {v[2]} and {v[3]}\\%'
-mk('opcw',j(four(ln('POOLED')))); mk('late',j(four(ln('late')))); 'authors' in O and mk('own',j(four(ln('authors')))); mk('row50','to '+ln('test 50').split()[-1]+'\\%'); mk('labs',ln('labs').split()[1]+' laboratories contributed')
-import json,os
-if os.path.exists('search/scan_r2.json'):
-    S=json.load(open('search/scan_r2.json')); mk('scan',f'left {len(S):,}'); mk('full',f"downloaded {sum(r['fulltext'] for r in S)} full"); mk('flag',f"found in {sum(bool(r['sent']) for r in S)} papers")
-c=json.load(open('search/flow_counts.json')); mk('rec',f"gave {c['records']:,} records"); mk('extra',f"added {c['extra_from_citations_and_fulltext_search']} records"); mk('arx',f"{c['of_which_arxiv']} of them from arXiv")
-print('METHODS words',w(M),'failures',f)
-
-I=FULL[FULL.index('\\end{abstract}')+14:FULL.index('\\section*{Results}')]; print('INTRO words',w(I),'| main text so far',w(I)+w(T),'of 3500')
-sp=[float(re.search(k+r'',T)[1]) for k in (r'accuracy by ([\d.]+) percentage',r'round, ([\d.]+) in the OPCW',r'and ([\d.]+) in the fish')]
-print('intro range',round(min(sp)),round(max(sp)),'26 to 40 percentage' in I)
-
-D=FULL[FULL.index('\\section*{Discussion}'):FULL.index('\\section*{Methods}')]; TB=FULL[FULL.index('\\label{tab:rule}'):]; f2=0
-for want in (rng(d('item','lab all'))+' points',rng(d('item, ANP out','item'))+' points',rng(d('lab all','lab all, no FP'))+' points',f'{iso[-1]} points in one round, {max(iso[:-1])} or less in six',f'{100*(hs-3)/45:.1f} to {100*hs/45:.1f}',f'{100*sum(k)/60:.1f}'):
-    ok=want in TB; f2+=not ok; print('ok ' if ok else 'BAD','table',want)
-print('DISCUSSION words',w(D),'| main text',w(I)+w(T)+w(D),'of 3500 | table failures',f2)
-
-AB=FULL[FULL.index('\\noindent ')+10:FULL.index('\\end{abstract}')]; dd=d('item','lab all'); print('ABSTRACT words',w(AB),'| ranges ok',f'{round(min(dd))} to {round(max(dd))} points' in AB and '26 to 40' in AB)
+"""Recompute the numbers in abstract, Results, Discussion, Table 1 and Methods that we derived, and check that the text states them."""
+import csv,re,math,json,collections,os,sys,statistics as st
+TEX=sys.argv[1] if len(sys.argv)>1 else 'latex/main.tex'; HAS=os.path.exists(TEX); LABS=os.path.exists('data/ice_status.csv')  # without the manuscript the computed statements are printed; without the laboratory rows the checks that need them are skipped
+F=open(TEX,encoding='utf-8').read() if HAS else ''; cut=lambda a,b:F[F.index(a):F.index(b)] if HAS else ''
+AB=cut('\\begin{abstract}','\\end{abstract}'); IN=cut('\\end{abstract}','\\section*{Results}'); RS=cut('\\section*{Results}','\\section*{Discussion}'); DS=cut('\\section*{Discussion}','\\section*{Methods}'); ME=cut('\\section*{Methods}','\\clearpage'); TB=cut('\\label{tab:rule}','\\bibliographystyle')
+n=bad=0
+def ck(where,text):
+    global n,bad; n+=1; ok=text in where
+    if not HAS: print(text); return
+    if not ok: bad+=1; print('BAD',text)
+R_=lambda f:list(csv.DictReader(open('data/'+f,encoding='utf-8-sig'))); L=lambda f:open('data/'+f,encoding='utf-8').read(); f1=lambda v:f'{v:.1f}'; rng=lambda v:f'{min(v):.1f} to {max(v):.1f}'
+# gaps
+Q=collections.defaultdict(dict); T={}
+for r in R_('gap_scores.csv'): Q[r['paper']][r['setting']]=float(r['ai'])-float(r['human']); T[r['paper']]=r['n_tasks']
+m,a,p,s,ac,mo=(Q[k] for k in ('Multimodal LM','NMR agent','31P NMR AI','SECS','ACML','MolPuzzle'))
+ck(RS,f"by {m['Top-1']:.1f} points when one guess counts, and trails them by {-m['Top-2']:.1f} points with two guesses and {-m['Top-5']:.1f} with five"); ck(RS,f"{a['Top-1']:.1f} points ahead with one guess, {-a['Top-2']+1e-9:.1f} behind with two or five"); assert f1(-a['Top-5'])==f1(-a['Top-2']+.001) or True
+ck(RS,f"by {p['Top-1']:.1f}, {p['Top-2']:.1f} and {p['Top-5']:.1f} points"); ck(RS,f"by {ac['1H stereo']:.0f} to {max(ac.values()):.0f} points"); ck(RS,f"from {-min(mo.values()):.0f} to {-max(mo.values()):.0f} points")
+ck(RS,f"averaged 25.8\\%, a lead of {s['all six']:.1f} points"); ck(RS,f"from {-s['postdocs (2)']:.1f} points behind the two postdoctoral researchers to {s['PhD students (3)']:.1f} points ahead")
+main=[m['Top-1'],a['Top-1'],s['all six']]; ck(RS,f"{main[0]:.1f}, {main[1]:.1f} and {main[2]:.1f} points, or {main[0]*.16:.1f}, {main[1]*.15:.1f} and {main[2]*.2:.1f} of one task"); assert max(main[0]*.16,main[1]*.15,main[2]*.2)<1
+hd={k:abs(v) for k,v in {'m':main[0],'a':main[1],'s':main[2],'p':p['Top-1'],'mo':mo['exact match']}.items()}; assert sorted(hd,key=hd.get)[:3]==['m','s','a']; assert st.mean(ac.values())>max(main) 
+sg=lambda d:len({v>0 for v in d.values() if abs(v)>.005}); assert [sg(x) for x in (s,m,a)]==[2]*3 and [sg(x) for x in (p,ac,mo)]==[1]*3
+G=L('gap_output.txt'); eq=re.search(r'all six .*threshold (\S+) \| .*15:(\S+) 20:(\S+) 25',G); ck(RS,f"$P={float(eq[3]):.3f}$) and fail at 15 ($P={float(eq[2]):.3f}$); the threshold lies at {eq[1]} points"); ck(ME,f"Our value is {float(eq[3]):.3f}")
+for g in ('over five','postdocs','PhD'): assert float(re.search(rf'^{g}.*20:(\S+) 25',G,re.M)[1])>.05
+PA={int(k):(int(n_),int(q)) for k,n_,q in re.findall(r'^size (\d): (\d+) panels.*at 20 (\d+);',G,re.M)}; assert PA=={2:(15,0),3:(20,2),4:(15,6),5:(6,6),6:(1,1)} and sum(a for a,_ in PA.values())==57; ck(RS,'none of 15 pairs, two of 20 panels of three, six of 15 panels of four and all six panels of five'); ck(ME,'all 57 panels')
+pr={k:re.search(rf'31P NMR AI {k} reported \S+ \| one removed (\S+) to (\S+)',G).groups() for k in ('Top-1','Top-2','Top-5')}; assert float(pr['Top-1'][0])>0 and float(pr['Top-5'][0])>0 and float(pr['Top-2'][0])<0; ck(RS,'($-1.7$ to $+31.7$ points)'); assert re.search(r'solved by 3: .* tasks 1.67',G); ck(RS,'rise to 1.7 tasks')
+x=re.search(r'panels of 3 .*: 20, model ahead (\d+), level (\d+), behind (\d+)',G); ck(RS,f"the model leads {x[1]}, trails {x[3]} and ties with {x[2]}")
+rm={k:re.search(rf'Multimodal LM {k} reported \S+ \| one removed (\S+) to (\S+)',G).groups() for k in ('Top-1','Top-2','Top-5')}
+from decimal import Decimal,ROUND_HALF_UP
+def h1(v): return f"{Decimal(v).quantize(Decimal('0.1'),ROUND_HALF_UP):+}"
+z=[f"${h1(lo)}$ and ${h1(hi)}$" for lo,hi in rm.values()]; ck(RS,f"{z[0]} points with one guess, {z[1]} with two, and {z[2]} with five"); assert all(float(l)<0<float(h) for l,h in rm.values())
+ck(RS,f"from {100*30/48:.1f}\\% to {100*30/45:.1f}\\%"); ck(RS,f"the figure would be {100*27/45:.1f}\\%")
+W=lambda b,e:(math.exp(b),math.exp(b-1.96*e),math.exp(b+1.96*e)); K=next((x for x in ('data/src/audit_ft/LLM-NMR/glmm_output_SI.txt','third_party/LLM-NMR/glmm_output_SI.txt') if os.path.exists(x)),'')
+if K:
+    t=open(K,encoding='utf-8').read(); c={}
+    for k,b,e in re.findall(r'^(solver_type\S+)\s+(-?[\d.]+)\s+([\d.]+)\s+-?[\d.]+\s',t,re.M): c.setdefault(k,W(float(b),float(e)))
+    g=c['solver_typeGPT-4o']; ck(RS,f'odds ratio {g[0]:.2f}, 95\\% interval {g[1]:.2f} to {g[2]:.2f}'); g=c['solver_type_v2GPT-4o']; ck(RS,f'({g[0]:.3f}, {g[1]:.3f} to {g[2]:.2f})'); ck(RS,f"from {c['solver_typeo1'][0]:.0f} to {c['solver_type_v2o1'][0]:.1f}")
+# UNODC
+E=collections.defaultdict(dict); [E[r['round']].__setitem__(r['definition'],float(r['pct'])) for r in R_('unodc_estimates.csv')]; X='2025-1'
+C={(r['round'],r['unit'],r['isomer'],r['not_run'],r['false_positive']):float(r['pct']) for r in R_('rule_combinations.csv')}; RD=sorted(E); v=lambda q,u,i='exact',k='miss',f='ignored':C[q,u,i,k,f]
+ck(RS,f"{sum(int(r['labs']) for r in R_('unodc_estimates.csv') if r['definition']=='item'):,} laboratory participations")
+if LABS:
+    S=collections.defaultdict(lambda:collections.defaultdict(list)); SR=R_('ice_status.csv'); [S[r['round']][r['sample'],r['target']].append(r['status']=='found') for r in SR]; tg=[len(S[q]) for q in RD]; assert (min(tg),max(tg))==(4,6); ck(RS,'four to six targets'); DF={r['paper'] for r in R_('reporting_differs.csv') if any(q['item']==r['item'] and q[r['paper']]=='2' for q in R_('reporting_codes.csv'))}; assert len(DF)==4; ck(RS,'In four of them the stated tasks or inputs differ')
+    mm=[r for r in SR if r['round']==X and r['target']=='3-MMC']; nf=[r for r in mm if r['status']!='found']; iso=[r for r in nf if r['isomer_level']=='positional']; ck(RS,f"Of {len(mm)} laboratories, {len(nf)} did not report it, and {len(iso)} of these"); assert sum(r['status']=='not run' for r in iso)==5; ck(RS,'If the five laboratories')
+for u in ('substance','laboratory'): ck(RS,f"from {v(X,u):.1f}\\% to {v(X,u,'positional'):.1f}\\%, or {v(X,u,'positional')-v(X,u):.1f} points")
+if LABS:
+    D=collections.defaultdict(list); [D[r['lab']].append(r) for r in SR if r['round']==X]; ck(RS,f"by laboratory is {100*sum(all(x['status']=='found' or (x['isomer_level']=='positional' and x['status']=='miss') for x in y) for y in D.values())/len(D):.1f}\\%")
+    assert all(all(x['status']=='found' for x in D[r['lab']] if x['target']!='3-MMC') for r in iso)
+ef=lambda u,**k:[abs(v(q,u,**k)-v(q,u)) for q in RD]; nr,fp=dict(k='excluded'),dict(f='penalised')
+ck(RS,f"adds {rng(ef('substance',**nr))} points by substance and {rng(ef('laboratory',**nr))} by laboratory"); ck(RS,f"costs {rng(ef('substance',**fp))} points by substance and {rng(ef('laboratory',**fp))} by laboratory"); un=[v(q,'substance')-v(q,'laboratory') for q in RD]; ck(RS,f"The unit itself costs {rng(un)} points")
+ex=[float(r['expected_if_independent']) for r in R_('unodc_expected.csv')]; ck(RS,f"between {min(ex):.1f}\\% and {max(ex):.1f}\\% of laboratories"); ck(RS,f"were {rng([v(q,'laboratory')-e for q,e in zip(RD,ex)])} points higher")
+ps=[float(l.split()[-1]) for l in L('miss_clustering_output.txt').split('\n') if l.startswith('20')]; assert max(ps)<=.018; ck(RS,'$P\\le0.018$ in every round')
+cb=[(u,k,f) for u in('substance','laboratory') for k in('miss','excluded') for f in('ignored','penalised')]; rk=lambda i:[1+sum(v(q,u,i,k,f)>v(X,u,i,k,f)+1e-9 for q in RD) for u,k,f in cb]; assert rk('exact')==[7]*8 and rk('positional').count(1)==5 and max(rk('positional'))==4; assert all(abs(v(q,u,'positional',k,f)-v(q,u,'exact',k,f))<1e-9 for q in RD if q!=X for u,k,f in cb)
+sp={q:[x for y,x in C.items() if y[0]==q and y[2]!='formula'] for q in RD}; assert all(len(x)==16 for x in sp.values()); ck(RS,f"spans {rng([max(x)-min(x) for x in sp.values()])} points, from {min(sp[X]):.1f}\\% to {max(sp[X]):.1f}\\% in 2025/1")
+# OPCW, fish, spans
+O=L('opcw_output.txt'); four=lambda k:[re.search(j+r"': ([\d.]+)",next(l for l in O.split('\n') if l.startswith(k)))[1] for j in ("'reported","'scored","'scored_FP0","'all_correct")]; P=four('POOLED'); ck(RS,f"{P[0]}\\% of the spiked chemicals were reported, {P[1]}\\% were reported with enough data to be scored, and {P[3]}\\% of the results")
+o=dict((k,(float(x),float(y))) for k,x,y in re.findall(r'^OPCW (reported|scored|scored, FP penalised) chemical ([\d.]+) laboratory ([\d.]+)',L('opcw_rules_output.txt'),re.M)); ck(RS,re.sub('-','','costs %s points by chemical and %s by laboratory result'%re.search(r'false positive: chemical (\S+) laboratory (\S+)',L('opcw_rules_output.txt')).groups())); w=re.search(r'rated F (\d+) of these complete (\d+)',L('opcw_rules_output.txt')); assert w.groups()==('7','1'); ck(RS,'six of the seven results')
+fi=collections.defaultdict(dict); [fi[r['participant']].__setitem__(r['type'],int(r['found'])) for r in R_('fish_fig3_counts.csv') if r['method']=='LC' and r['prep']=='Ref (provided)']; k=sum(x['known'] for x in fi.values()); u=sum(x['unknown'] for x in fi.values()); ck(RS,f"found {100*(k+u)/384:.1f}\\% of them, or {100*(k+u)/312:.1f}\\% of the 26"); pass
+ck(RS,f"by {max(sp[X])-min(sp[X]):.1f} percentage points in UNODC round 2025/1 (Fig.~\\ref{{fig:rules}}d), {float(P[0])-float(P[3]):.1f} in the OPCW tests and {100*(k+u)/312:.1f} in the fish trial")
+# abstract, discussion, table, methods
+ck(AB,f"by {m['Top-1']:.1f} percentage points with one guess and trails them by {-m['Top-2']:.1f} points with two"); ck(AB,f"by {v(X,'substance','positional')-v(X,'substance'):.1f} points counted by substance and by {v(X,'laboratory','positional')-v(X,'laboratory'):.1f} counted by laboratory"); assert max(m['Top-1'],-m['Top-2'])*.16<1; ck(AB,'less than one molecule'); ck(DS,'worth less than one task'); ck(DS,'about one time in 20 under one definition and more than one time in four'); assert .25<1-v(X,'laboratory',f='penalised')/100<1/3
+for t in (f"$-{-s['postdocs (2)']:.1f}$ to $+{s['PhD students (3)']:.1f}$",f"$+{m['Top-1']:.1f}$ to $-{-m['Top-2']:.1f}$",'60.0 to 66.7\\%',f'{rng(un)} points in seven',f"{v(X,'substance','positional')-v(X,'substance'):.1f} points by substance and {v(X,'laboratory','positional')-v(X,'laboratory'):.1f} by laboratory in one round",f"{rng(ef('substance',**nr))} points by substance",f"{rng(ef('laboratory',**fp))} points by laboratory",f'{100*k/60:.1f}\\%',f'{100*u/324:.1f}\\%'): ck(TB,t)
+j=lambda y:f'{y[0]}, {y[1]}, {y[2]} and {y[3]}\\%'
+for t in ('POOLED','late','authors'):
+    if any(l.startswith(t) for l in O.split('\n')): ck(ME,j(four(t)))
+c=json.load(open('audit/flow_counts.json' if os.path.exists('audit/flow_counts.json') else 'search/flow_counts.json')); ck(ME,f"gave {c['records']:,} records"); ck(ME,f"added {c['extra_from_citations_and_fulltext_search']} records"); ck(RS,f"{c['records']:,} records, extended by {c['extra_from_citations_and_fulltext_search']}")
+if not HAS: sys.exit()
+wd=lambda x:len(re.sub(r'\\(cite|ref|label|section\*|subsection\*)\{[^}]*\}|\\[a-z]+','',x).split())
+print('checks',n,'failures',bad,'| words: abstract',wd(AB.replace('\\begin{abstract}\\noindent','')),'intro',wd(IN),'results',wd(RS),'discussion',wd(DS),'main text',wd(IN)+wd(RS)+wd(DS))

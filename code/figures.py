@@ -1,4 +1,4 @@
-"""Figures of the paper. Every number is read from data/ or recomputed; run from the project root."""
+"""Panels used by figures_main.py. Every number is read from data/ or recomputed; run from the project root."""
 import csv,re,collections,math,sys
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -23,6 +23,7 @@ def fig1():
     for x,t in ((23.4,'Were candidates\ndisclosed?'),(49.9,'Not analysed: a miss?\nIsomer: right or wrong?\nFalse positive: a penalty?'),(76.4,'Count substances\nor laboratories?')):
         a.plot([x,x],[13.2,20.2],color=O,lw=.9); a.text(x,12.2,t,ha='center',va='top',fontsize=7.3,color=K,linespacing=1.35)
     I=parse('ice2025_1_output.txt',['B item, ANP excluded','A item, target reported (ANP = wrong)','C item, zero if any FP in sample','G lab, D but any MMC isomer accepted','D lab, all five targets','E lab, all targets and no FP','F lab, targets + caffeine, no FP'])
+    U={r['definition']:[float(r[c]) for c in('pct','lo','hi')] for r in D('unodc_estimates.csv') if r['round']=='2025-1'}; UK=['item, ANP out','item','item, FP=0','lab all, isomer ok','lab all','lab all, no FP']; ks=list(I); [I.__setitem__(ks[n],tuple(U[k])) for n,k in enumerate(UK)]
     F=parse('fish_output.txt',['A recall, 5 disclosed compounds','D recall, 26 found by at least one participant','C recall, all 32','B recall, 27 undisclosed','F lab, all 32 found'])
     t=open('data/opcw_output.txt').read(); t=t[t.index('POOLED'):]; pt=dict((k,float(v)) for k,v in re.findall(r"'(\w+)': ([\d.]+)",t.split('\n')[0])); ci={k:(float(l),float(h)) for k,l,h in re.findall(r'lab-cluster 95% CI (\w+) ([\d.]+) ([\d.]+)',t)}
     C={k:(pt[k],)+ci[k] for k in ('reported','scored','scored_FP0','all_correct')}
@@ -55,7 +56,7 @@ def fig2():
         p,d=v[0]; a.annotate(lab.get(d,d),(k,p),xytext=(0,{2:-17,3:-20}.get(k,-10)),textcoords='offset points',ha='center',fontsize=6.3,color=K,bbox=dict(fc='white',ec='none',pad=.5),zorder=2)
     a.set_xticks(range(7),[r.replace('-','/')+f'\n({N[r]})' for r in rds]); a.set_ylim(76,101); a.set_xlim(-.6,6.6); a.set_ylabel('Laboratories reporting the substance (%)'); a.set_xlabel('Round (number of laboratories)'); a.grid(axis='x',visible=False); tag(a,'a','Accuracy by substance; lowest one named')
     E=collections.defaultdict(dict)
-    for r in D('ice_rounds_estimands.csv'): E[r['round']][r['definition']]=float(r['pct'])
+    for r in D('unodc_estimates.csv'): E[r['round']][r['definition']]=float(r['pct'])
     R=[('Exclude not-analysed',lambda e:e['item, ANP out']-e['item']),('Count laboratories,\nnot substances',lambda e:e['lab all']-e['item']),('Then require no\nfalse positive',lambda e:e['lab all, no FP']-e['lab all']),('Or accept isomers',lambda e:e['lab all, isomer ok']-e['lab all'])]
     for y,(l,fn) in enumerate(R):
         for k,r in enumerate(rds): v=fn(E[r]); last=r=='2025-1'; b.plot(v,y+(0 if last else (-.2,-.1,.1,.2,.1,-.1)[k]),'o',ms=6 if last else 5,color=O if last else B,mec='white',mew=.6,zorder=4 if last else 3)
@@ -119,6 +120,7 @@ def fig5():
     b.annotate('students better',(.97,.02),xycoords=('data','axes fraction'),xytext=(-4,0),textcoords='offset points',ha='right',fontsize=6.5,color='#555555'); b.annotate('model better',(1.03,.02),xycoords=('data','axes fraction'),xytext=(4,0),textcoords='offset points',ha='left',fontsize=6.5,color='#555555')
     Z=[('Three chemists',62.5,O,'o',True,'16'),('Three chemists, one molecule deleted later',66.67,O,'o',False,'15'),('Model, fine-tuned',46.25,B,'s',True,'16'),('Model, + 600 samples',56.25,B,'s',True,'16'),('Model, + 30,000 samples (headline)',65.0,B,'s',True,'16'),('Agent of the later paper (best of three)',71.11,P,'D',False,'15')]
     for y,(l,v,co,m,fill,n) in enumerate(Z): d.plot(v,y,m,ms=6.5,color=co,mfc=co if fill else 'white',mew=1.4,zorder=3); d.text(v+1.1,y,f'{v+1e-6:.1f}  (n = {n})',va='center',fontsize=7,bbox=dict(fc='white',ec='none',pad=.6))
+    d.plot([60,66.67],[1,1],color=O,lw=2,zorder=2); d.plot(60,1,'o',ms=6.5,color=O,mfc='white',mew=1.4,zorder=3); d.text(58.9,1,'60.0',va='center',ha='right',fontsize=7)
     d.axvline(62.5,color=O,lw=1,ls=(0,(4,2)),zorder=1); d.set_yticks(range(6),[z[0] for z in Z]); d.set_ylim(5.6,-.6); d.set_xlim(40,82); d.set_xlabel('Top-1 accuracy (%)'); d.grid(axis='y',visible=False); d.tick_params(axis='y',length=0); tag(d,'c','One human data set, used in two papers')
     save(f,'fig5')
 def flow():
@@ -126,7 +128,7 @@ def flow():
     def box(x,y,w,h,t,fc='#EEF2FF',ec=B): a.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=0.3,rounding_size=1.2',fc=fc,ec=ec,lw=.9)); a.text(x+w/2,y+h/2,t,ha='center',va='center',linespacing=1.4,fontsize=7.6)
     def arr(p,q): a.annotate('',q,p,arrowprops=dict(arrowstyle='-|>',lw=1,color=K,shrinkA=0,shrinkB=0))
     box(2,82,44,14,f"Two database searches\n{c['records']:,} records"); box(54,82,44,14,f"Citations and full-text index search\n{c['extra_from_citations_and_fulltext_search']} further records")
-    box(14,56,72,15,f"Search for wording that compares a model with people\n{c['epmc_fulltext_searchable_unique']} full texts in Europe PMC, {c['of_which_arxiv']} in arXiv (some overlap); abstracts for the rest")
+    box(14,56,72,15,f"Rules applied to titles and abstracts left 1,375 of the 2,427 records\nFull texts: {c['epmc_fulltext_searchable_unique']} queried in Europe PMC, 194 downloaded and scanned; passages in 63 papers read")
     arr((24,81),(34,72.5)); arr((76,81),(66,72.5)); arr((50,55),(50,45.5)); box(24,31,52,13.5,'Papers that score people or claim human level\nin identifying chemical substances: 12'); arr((38,30),(27,20.5)); arr((62,30),(73,20.5))
     box(4,4,42,15.5,'Human scores reported: 8\n(seven separate sets of people)'); box(54,4,42,15.5,'Claim without a human score: 4',fc='#FFF1E8',ec=O); save(f,'figS1')
 def glmm():

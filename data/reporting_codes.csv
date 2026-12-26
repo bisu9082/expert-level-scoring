@@ -3,11 +3,11 @@ Number of people,2,2,2,2,2,2,1,2
 Qualification,1,1,1,2,2,1,1,2
 Number of tasks,2,2,2,2,2,0,2,2
 Same tasks for both,2,2,2,2,2,2,2,1
-Same input for both,1,2,1,2,2,2,1,2
+Same input for both,1,2,2,2,2,2,2,2
 Scoring rule,2,2,2,2,2,2,2,2
 Isomer handling,1,0,0,0,2,0,1,0
 Time allowed,1,0,1,2,0,1,0,2
 Tools allowed,2,2,0,0,2,0,0,0
 Unanswered tasks,0,0,0,2,0,0,0,2
-Uncertainty or test,2,1,1,1,0,0,0,2
+Uncertainty or test,2,1,1,1,0,0,1,2
 Per-person answers,1,0,0,0,0,0,0,1
