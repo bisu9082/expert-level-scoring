@@ -1,0 +1,48 @@
+numerical keys <=0: 5 people there: app 0.853 ours 0.337 | models there: repository 0.0 ours 0.419
+numerical: app 0.479 ours 0.432 changed 61 of 798 | unparsed 0
+people 19 tasks 232 mc 190 tools allowed 120 human mean 0.484 best 0.698 min 0.388 models 32
+                      model   gap  best    lo    hi  rule  unit  tools  people   any  mean_only  one_version
+                 o1-preview  33.0  11.6   4.3  34.3 False False  False   False False      False         True
+            claude3.5-react  29.6   8.2   2.2  30.7 False False  False   False False      False        False
+                  claude3.5  27.4   6.0   1.5  27.7 False False  False   False False      False         True
+                     gpt-4o  26.1   4.7  -3.3  30.2 False False  False   False  True      False         True
+     llama3.1-405b-instruct  22.7   1.3  -9.7  28.9 False False  False   False  True      False         True
+       mistral-large-2-123b  21.4  -0.0  -7.5  24.4 False False  False   False  True      False         True
+                   paper-qa  21.4  -0.0  -4.0  25.3 False False  False   False  True      False        False
+                    claude3  19.7  -1.7  -9.2  24.6 False False  False    True  True      False         True
+      llama3.1-70b-instruct  17.1  -4.3 -14.3  22.7 False False  False    True  True      False         True
+                      gpt-4  16.7  -4.7 -14.2  22.7 False False  False    True  True      False         True
+               gpt-4o-react  14.9  -6.5 -16.3  19.1 False False  False    True  True      False        False
+        llama3-70b-instruct  12.3  -9.1 -15.8  16.1 False False  False    True  True      False         True
+  llama3-70b-instruct-T-one  11.9  -9.5 -16.1  16.2 False False  False    True  True      False        False
+llama3.1-70b-instruct-T-one  11.0 -10.3 -20.6  20.5 False False  False    True  True      False        False
+   phi-3-medium-4k-instruct   3.7 -17.7 -27.0  10.8 False False   True    True  True       True         True
+              gemma-2-9b-it   2.4 -19.0 -33.3  16.2 False False   True    True  True       True         True
+                    claude2   1.1 -20.3 -26.7   7.2 False False   True    True  True       True         True
+        gemma-2-9b-it-T-one  -0.6 -22.0 -35.0  12.0  True False   True   False  True       True        False
+       llama3.1-8b-instruct  -1.0 -22.4 -29.2   3.6 False False   True   False  True       True         True
+                 gemini-pro  -2.3 -23.7 -38.2  11.5 False False   True   False  True       True         True
+   llama3-8b-instruct-T-one  -2.3 -23.7 -34.2   6.6 False False   True   False  True       True        False
+ llama3.1-8b-instruct-T-one  -2.7 -24.1 -30.8   3.7 False False   True   False  True       True        False
+         llama3-8b-instruct  -3.2 -24.6 -35.0   5.0 False False   True   False  True       True         True
+              gpt-3.5-turbo  -4.5 -25.9 -35.8   3.3 False False   True   False  True       True         True
+                 command-r+  -5.8 -27.2 -40.8   7.4 False False   True   False  True       True         True
+      mixtral-8x7b-instruct -11.4 -32.8 -41.8   4.7 False False  False   False  True       True         True
+mixtral-8x7b-instruct-T-one -11.8 -33.2 -41.0   3.6 False False  False   False  True       True        False
+            gemma-1-1-7b-it -13.1 -34.5 -41.7  -2.8 False False  False   False False      False         True
+      gemma-1-1-7b-it-T-one -14.0 -35.3 -40.8  -3.2 False False  False   False False      False        False
+            llama2-70b-chat -33.8 -55.2 -63.3  -6.8 False False  False   False False      False         True
+            llama2-13b-chat -36.8 -58.2 -67.4 -10.0 False False  False   False False      False         True
+             galactica_120b -46.3 -67.7 -77.8 -10.8 False False  False   False False      False         True
+order changes: {'rule': 1, 'unit': 0, 'tools': 11, 'people': 10, 'mean_only': 13, 'any': 24}
+ahead of mean 17 ahead of best 5
+MC only {'rule': 7, 'unit': 1, 'tools': 9, 'people': 14, 'mean_only': 14, 'any': 26}
+one version 22 {'rule': 0, 'unit': 0, 'tools': 8, 'people': 7, 'mean_only': 9, 'any': 16}
+components (SD) median {'person': 0.092, 'task': 0.446, 'residual': 0.427}
+2 7 95% half-width median 41.8 range 32.7-45.0  resampling gpt-4o 1.96SD 40.5 vs formula 40.0
+3 16 95% half-width median 27.0 range 20.8-29.2  resampling gpt-4o 1.96SD 26.1 vs formula 25.8
+6 20 95% half-width median 22.2 range 16.0-24.3  resampling gpt-4o 1.96SD 21.4 vs formula 21.0
+10 50 95% half-width median 14.1 range 10.2-15.4 
+6 100 95% half-width median 11.9 range 9.7-12.7 
+19 100 95% half-width median 9.8 range 7.0-10.8 
+20 250 95% half-width median 6.9 range 5.4-7.5 

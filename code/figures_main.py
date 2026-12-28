@@ -20,7 +20,7 @@ import statistics as st
 from scipy.stats import t as T
 def save(f,n):
     n=NAME.get(n,n); f.savefig(f'figures/{n}.pdf'); f.savefig(f'figures/{n}.png'); os.path.isdir('latex/figs') and f.savefig(f'latex/figs/{n}.pdf'); plt.close(f)
-NAME={'fig4':'Fig1','fig1':'Fig5','fig3':'FigS2','fig2':'FigS3','figS1':'FigS1'}
+NAME={'fig4':'Fig1','fig1':'old_fig1','fig3':'FigS2','fig2':'FigS3','figS1':'FigS1'}
 mi=lambda s:s.replace('-','\u2212')
 Q=collections.OrderedDict()
 for r in D('gap_scores.csv'): Q.setdefault(r['paper'],[]).append((r['setting'],float(r['ai'])-float(r['human']),r['headline']=='1'))
@@ -101,7 +101,7 @@ def rules():
         for (qq,u,iso,n,p),v in C.items():
             if qq==q and iso!='formula' and (q==X or iso=='exact'): co=SU if u=='substance' else LA; d.plot(i+(-.17 if u=='substance' else .17),v,'o' if u=='substance' else 's',ms=5.6,color=co,mfc=co if iso=='exact' else 'white',mec=co,mew=1.2,zorder=3 if iso=='exact' else 4)
     d.set_xticks(range(7),[q.replace('-','/')[2:] for q in RD]); d.set_ylim(69,101); d.set_ylabel('Accuracy (%)'); d.set_xlabel('Round (year/number)'); d.grid(axis='x',visible=False); tag(d,'d','All 16 combinations of four rules')
-    d.legend(handles=[plt.Line2D([],[],marker='o',ls='',color=SU,ms=6,label='by substance'),plt.Line2D([],[],marker='s',ls='',color=LA,ms=6,label='by laboratory'),plt.Line2D([],[],marker='o',ls='',mfc='white',mec=K,ms=6,label='open: isomer accepted')],loc='lower left',handletextpad=.2); save(f,'Fig4')
+    d.legend(handles=[plt.Line2D([],[],marker='o',ls='',color=SU,ms=6,label='by substance'),plt.Line2D([],[],marker='s',ls='',color=LA,ms=6,label='by laboratory'),plt.Line2D([],[],marker='o',ls='',mfc='white',mec=K,ms=6,label='open: isomer accepted')],loc='lower left',handletextpad=.2); save(f,'Fig5')
 g_=glmm(); q_=lambda A,n:next((math.exp(e),math.exp(e-1.96*s),math.exp(e+1.96*s)) for a,_,m,e,s in g_ if a==A and m.endswith(n))
 GL=[('GPT-4o, all 140',)+q_('A','GPT-4o'),('GPT-4o, top 39*',)+q_('B','GPT-4o'),('o1, all 140',)+q_('A','o1'),('o1, top 39*',)+q_('B','o1')]
 def records():
@@ -122,5 +122,5 @@ def records():
         b.plot([s_,l_],[y,y],color='#C9C9C9',lw=2,zorder=1); b.plot(s_,y,'o',ms=7.5,color=SU,mec='white',mew=.7,zorder=3); b.plot(l_,y,'s',ms=7,color=LA,mec='white',mew=.7,zorder=3)
         b.annotate(f'{s_:.1f}',(s_,y),xytext=(0,8),textcoords='offset points',ha='center',fontsize=7.8); b.annotate(f'{l_:.1f}',(l_,y),xytext=(0,-15),textcoords='offset points',ha='center',fontsize=7.8)
     b.set_yticks(range(3),[z[0] for z in Z]); b.set_ylim(2.6,-.6); b.set_xlim(-1.4,14); b.set_xticks([0,5,10]); b.set_xlabel('Accuracy lost under the rule (points)'); bare(b); tag(b,'b','The unit can enlarge or shrink a rule')
-    f.legend(handles=[plt.Line2D([],[],marker='o',ls='',color=SU,ms=6.5,label='by substance or chemical'),plt.Line2D([],[],marker='s',ls='',color=LA,ms=6.5,label='by laboratory or result')],loc='outside lower center',ncol=2); save(f,'Fig5')
+    f.legend(handles=[plt.Line2D([],[],marker='o',ls='',color=SU,ms=6.5,label='by substance or chemical'),plt.Line2D([],[],marker='s',ls='',color=LA,ms=6.5,label='by laboratory or result')],loc='outside lower center',ncol=2); save(f,'FigS4')
 fig4(); order(); people(); rules(); records(); fig3(); fig2(); flow()

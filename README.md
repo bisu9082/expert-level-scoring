@@ -1,6 +1,6 @@
-# Data and code: sensitivity of human–AI performance comparisons to scoring rules in chemical identification
+# Data and code: sensitivity of human–AI performance comparisons to scoring and study design in chemistry
 
-Material for the manuscript "Sensitivity of human–AI performance comparisons to scoring rules in chemical identification" (J. Yoo, D.-H. Lee, J. Kim, K. Kang).
+Material for the manuscript "Sensitivity of human–AI performance comparisons to scoring and study design in chemistry" (J. Yoo, D.-H. Lee, J. Kim, K. Kang).
 
 ## Reproduce
 
@@ -16,7 +16,10 @@ python code/opcw_estimands.py                             # OPCW tests 46 to 58,
 python code/opcw_rules.py                                 # the same tests, effects by chemical and by laboratory
 python code/fish_estimands.py data/fish_fig3_counts.csv
 python code/miss_clustering.py                            # do misses gather in few laboratories?
-python code/figures_main.py                               # Figs 1 to 5 and Supplementary Figs 1 to 3
+git clone https://github.com/lamalab-org/chembench third_party/chembench && git -C third_party/chembench checkout 45f8bad
+python code/chembench_gap.py third_party/chembench > data/chembench_output.txt   # rescoring of ChemBench
+python code/figures_main.py                               # Figs 1 to 3 and 5, Supplementary Figs 1 to 4
+python code/fig_chembench.py                              # Fig. 4
 python code/check_results.py [path/to/main.tex]           # recomputes the numbers in the paper
 ```
 
@@ -36,6 +39,9 @@ Without a path, `check_results.py` prints the statements it computes. With the L
 | `data/reporting_items.csv`, `data/reporting_codes.csv` | 12 items extracted from eight AI papers; 2 stated, 1 partly stated, 0 not found | the papers named in the file |
 | `data/reporting_differs.csv` | stated conditions that differ between people and model | the same papers |
 | `data/secs_panels.csv` | gap and equivalence test for all 57 panels of two to six SECS chemists | scores in github.com/lamalab-org/secs |
+| `data/chembench_gaps.csv` | gap between 32 model versions and 19 chemists, with the range over 36 settings | github.com/lamalab-org/chembench, commit 45f8bad, MIT licence |
+| `data/chembench_variance.csv`, `data/chembench_summary.json` | variance components of the gap, and the values used in the paper | same source |
+| `docs/PLAN_chembench.md` | analysis plan for ChemBench and one deviation | |
 | `data/*_output.txt` | printed output of the scripts | |
 | `search/` | search scripts and record counts | |
 | `third_party/LLM-NMR/` | mixed-model output released by the NMR-Challenge study, unchanged | github.com/ATOMSLab/LLM-NMR, MIT licence |
@@ -53,6 +59,8 @@ cd ..
 python code/rule_interactions.py > data/rule_output.txt
 ```
 
+**ChemBench answers** are not copied here. The script reads them from the clone above. It scores people from the answers recorded by the application and marks numerical answers by one rule for people and models. No information on individuals is written out.
+
 ## Use of AI
 
 Claude Opus 5.6 (Anthropic) was used to search, extract and write the code. The Methods of the paper describe this.
@@ -63,4 +71,4 @@ Code: MIT (`LICENSE`). Data tables: CC BY 4.0.
 
 ## Versions
 
-1.1.0 adds the gaps between model and people, the combinations of scoring rules, three levels of the isomer rule and new figures. UNODC values and intervals now come from one bootstrap run. Versions 1.0.0 to 1.0.2 belong to an earlier form of the manuscript.
+1.2.0 adds the rescoring of ChemBench and a new Fig. 4, and moves the former Fig. 5 to Supplementary Fig. 4. 1.1.0 adds the gaps between model and people, the combinations of scoring rules, three levels of the isomer rule and new figures. UNODC values and intervals now come from one bootstrap run. Versions 1.0.0 to 1.0.2 belong to an earlier form of the manuscript.

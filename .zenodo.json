@@ -1,7 +1,7 @@
 {
- "title": "Data and code for \"Sensitivity of human–AI performance comparisons to scoring rules in chemical identification\"",
+ "title": "Data and code for \"Sensitivity of human–AI performance comparisons to scoring and study design in chemistry\"",
  "upload_type": "dataset",
- "version": "1.1.0",
+ "version": "1.2.0",
  "access_right": "open",
  "license": "CC-BY-4.0",
  "creators": [
@@ -33,5 +33,5 @@
   "scoring rule",
   "artificial intelligence"
  ],
- "description": "Extracted tables, analysis code and figure code for a study of how scoring rules change expert accuracy in chemical identification. Data tables are under CC BY 4.0 and code is under the MIT licence."
+ "description": "Extracted tables, analysis code and figure code for a study of how scoring rules and study design change comparisons between people and models in chemistry. Data tables are under CC BY 4.0 and code is under the MIT licence."
 }
